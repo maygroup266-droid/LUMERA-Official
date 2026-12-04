@@ -6,7 +6,59 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Contact Us | LUMERA — An Era of Light</title>
+    <!-- PRIMARY SEO -->
+    <title>Contact LUMERA Fragrances | Customer Support & Inquiries</title>
+
+    <meta name="description" content="Get in touch with LUMERA Fragrances. Contact our affordable luxury perfume brand for product inquiries, fragrance information, feedback, and customer assistance.">
+
+    <meta name="robots" content="index, follow, max-image-preview:large">
+
+    <link rel="canonical" href="https://maygroup266-droid.github.io/LUMERA-Official/contact.html">
+
+    <meta name="application-name" content="LUMERA Fragrances">
+    <meta name="theme-color" content="#F7F4EE">
+
+    <!-- FAVICON -->
+    <link rel="icon" type="image/png" href="https://maygroup266-droid.github.io/LUMERA-Official/logo.png">
+
+    <!-- OPEN GRAPH -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="LUMERA Fragrances">
+    <meta property="og:title" content="Contact LUMERA Fragrances | Get in Touch">
+    <meta property="og:description" content="Have a question about LUMERA Fragrances? Get in touch for product inquiries, fragrance information, feedback, and customer assistance.">
+    <meta property="og:url" content="https://maygroup266-droid.github.io/LUMERA-Official/contact.html">
+    <meta property="og:image" content="https://maygroup266-droid.github.io/LUMERA-Official/hero.png">
+
+    <!-- TWITTER / SOCIAL SHARING -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Contact LUMERA Fragrances">
+    <meta name="twitter:description" content="Connect with LUMERA Fragrances for questions, product inquiries, and customer assistance.">
+    <meta name="twitter:image" content="https://maygroup266-droid.github.io/LUMERA-Official/hero.png">
+
+    <!-- STRUCTURED DATA -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "ContactPage",
+        "name": "Contact LUMERA Fragrances",
+        "description": "Contact LUMERA Fragrances for product inquiries, customer assistance, and feedback.",
+        "url": "https://maygroup266-droid.github.io/LUMERA-Official/contact.html",
+        "isPartOf": {
+            "@type": "WebSite",
+            "name": "LUMERA Fragrances",
+            "url": "https://maygroup266-droid.github.io/LUMERA-Official/"
+        },
+        "about": {
+            "@type": "Organization",
+            "name": "LUMERA Fragrances",
+            "alternateName": "LUMERA",
+            "url": "https://maygroup266-droid.github.io/LUMERA-Official/",
+            "logo": "https://maygroup266-droid.github.io/LUMERA-Official/logo.png",
+            "email": "maygroup266@gmail.com",
+            "description": "An affordable luxury fragrance brand focused on consistency in scent, customer trust, and accessible quality."
+        }
+    }
+    </script>
 
     <style>
 
@@ -385,6 +437,11 @@
         ============================== */
 
         .reveal {
+            opacity: 1;
+            transform: none;
+        }
+
+        .reveal-enabled .reveal {
             opacity: 0;
             transform: translateY(35px);
             transition:
@@ -392,7 +449,7 @@
                 transform 0.8s ease;
         }
 
-        .reveal.active {
+        .reveal-enabled .reveal.active {
             opacity: 1;
             transform: translateY(0);
         }
@@ -549,17 +606,22 @@
 
         @media (prefers-reduced-motion: reduce) {
 
+            html {
+                scroll-behavior: auto;
+            }
+
+            .reveal,
+            .reveal-enabled .reveal {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+
             *,
             *::before,
             *::after {
-                scroll-behavior: auto !important;
-                transition-duration: 0.01ms !important;
                 animation-duration: 0.01ms !important;
-            }
-
-            .reveal {
-                opacity: 1;
-                transform: none;
+                transition-duration: 0.01ms !important;
             }
 
         }
@@ -574,43 +636,47 @@
          NAVBAR
     ============================== -->
 
-    <header class="navbar">
+    <header>
 
-        <a href="home.html" class="logo">
-            <img src="logo.png" alt="LUMERA Logo">
-        </a>
+        <nav class="navbar" aria-label="Main navigation">
 
-        <ul class="nav-links">
-
-            <li>
-                <a href="home.html">HOME</a>
-            </li>
-
-            <li>
-                <a href="shop.html">SHOP</a>
-            </li>
-
-            <li>
-                <a href="story.html">OUR STORY</a>
-            </li>
-
-            <li>
-                <a href="contact.html" class="active">CONTACT</a>
-            </li>
-
-        </ul>
-
-        <div class="nav-actions">
-
-            <a href="wishlist.html">
-                WISHLIST <span class="wishlist-count">0</span>
+            <a href="home.html" class="logo" aria-label="LUMERA Fragrances homepage">
+                <img src="logo.png" alt="LUMERA Fragrances Logo">
             </a>
 
-            <a href="cart.html">
-                CART <span class="cart-count">0</span>
-            </a>
+            <ul class="nav-links">
 
-        </div>
+                <li>
+                    <a href="home.html">HOME</a>
+                </li>
+
+                <li>
+                    <a href="shop.html">SHOP</a>
+                </li>
+
+                <li>
+                    <a href="story.html">OUR STORY</a>
+                </li>
+
+                <li>
+                    <a href="contact.html" class="active" aria-current="page">CONTACT</a>
+                </li>
+
+            </ul>
+
+            <div class="nav-actions">
+
+                <a href="wishlist.html">
+                    WISHLIST <span class="wishlist-count">0</span>
+                </a>
+
+                <a href="cart.html">
+                    CART <span class="cart-count">0</span>
+                </a>
+
+            </div>
+
+        </nav>
 
     </header>
 
@@ -629,8 +695,9 @@
 
         <p class="reveal">
             Every great experience begins with a conversation.
-            Whether you have a question, a suggestion, or simply
-            want to connect with us, we're here to listen.
+            Whether you have a question about LUMERA Fragrances,
+            a suggestion, or simply want to connect with us,
+            we're here to listen.
         </p>
 
     </section>
@@ -659,8 +726,8 @@
                 </h2>
 
                 <p>
-                    At LUMERA, customer trust is at the heart of
-                    everything we do. We value your questions,
+                    At LUMERA Fragrances, customer trust is at the
+                    heart of everything we do. We value your questions,
                     feedback, and experiences.
                 </p>
 
@@ -800,8 +867,8 @@
 
             <div class="footer-brand">
 
-                <a href="home.html">
-                    <img src="logo.png" alt="LUMERA Logo">
+                <a href="home.html" aria-label="LUMERA Fragrances homepage">
+                    <img src="logo.png" alt="LUMERA Fragrances Logo">
                 </a>
 
                 <p>LUMERA — AN ERA OF LIGHT</p>
@@ -864,30 +931,41 @@
 
         const revealElements = document.querySelectorAll(".reveal");
 
-        const observer = new IntersectionObserver((entries) => {
+        const reducedMotion = window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches;
 
-            entries.forEach((entry) => {
 
-                if (entry.isIntersecting) {
+        if ("IntersectionObserver" in window && !reducedMotion) {
 
-                    entry.target.classList.add("active");
+            document.body.classList.add("reveal-enabled");
 
-                    observer.unobserve(entry.target);
+            const observer = new IntersectionObserver((entries) => {
 
-                }
+                entries.forEach((entry) => {
+
+                    if (entry.isIntersecting) {
+
+                        entry.target.classList.add("active");
+
+                        observer.unobserve(entry.target);
+
+                    }
+
+                });
+
+            }, {
+                threshold: 0.12
+            });
+
+
+            revealElements.forEach((element) => {
+
+                observer.observe(element);
 
             });
 
-        }, {
-            threshold: 0.12
-        });
-
-
-        revealElements.forEach((element) => {
-
-            observer.observe(element);
-
-        });
+        }
 
 
 
@@ -895,40 +973,47 @@
            NAVBAR COUNTERS
         ============================== */
 
+        function readLocalStorage(key) {
+
+            try {
+
+                const savedData = localStorage.getItem(key);
+
+                return savedData ? JSON.parse(savedData) : [];
+
+            } catch (error) {
+
+                console.error("Could not read " + key, error);
+
+                return [];
+
+            }
+
+        }
+
+
         function updateNavbarCounts() {
 
-            // Wishlist count
+            const wishlist = readLocalStorage("lumeraWishlist");
+            const cart = readLocalStorage("lumeraCart");
 
-            let wishlist = [];
 
-            try {
-                wishlist = JSON.parse(
-                    localStorage.getItem("lumeraWishlist")
-                ) || [];
-            } catch (error) {
-                wishlist = [];
-            }
+            const wishlistCount = Array.isArray(wishlist)
+                ? wishlist.length
+                : 0;
+
+
+            const totalCartQuantity = Array.isArray(cart)
+                ? cart.reduce((total, item) => {
+                    return total + (Number(item.quantity) || 0);
+                }, 0)
+                : 0;
+
 
             document.querySelectorAll(".wishlist-count").forEach((counter) => {
-                counter.textContent = wishlist.length;
+                counter.textContent = wishlistCount;
             });
 
-
-            // Cart count
-
-            let cart = [];
-
-            try {
-                cart = JSON.parse(
-                    localStorage.getItem("lumeraCart")
-                ) || [];
-            } catch (error) {
-                cart = [];
-            }
-
-            const totalCartQuantity = cart.reduce((total, item) => {
-                return total + (Number(item.quantity) || 0);
-            }, 0);
 
             document.querySelectorAll(".cart-count").forEach((counter) => {
                 counter.textContent = totalCartQuantity;
@@ -937,17 +1022,17 @@
         }
 
 
-        // Update counts when page loads
+        // Update counts when page loads.
 
         updateNavbarCounts();
 
 
-        // Update when another tab changes the cart or wishlist
+        // Update when another tab changes the cart or wishlist.
 
         window.addEventListener("storage", updateNavbarCounts);
 
 
-        // Update when returning to this page
+        // Update when returning to this page.
 
         window.addEventListener("pageshow", updateNavbarCounts);
 
@@ -964,7 +1049,7 @@
             event.preventDefault();
 
 
-            // Get customer information
+            // Get customer information.
 
             const name = document.getElementById("name").value.trim();
 
@@ -975,7 +1060,7 @@
             const message = document.getElementById("message").value.trim();
 
 
-            // Prevent empty values after trimming
+            // Prevent empty values after trimming.
 
             if (!name || !email || !subject || !message) {
 
@@ -986,12 +1071,12 @@
             }
 
 
-            // WhatsApp number in international format
+            // WhatsApp number in international format.
 
             const phoneNumber = "923334554075";
 
 
-            // Prepare WhatsApp message
+            // Prepare WhatsApp message.
 
             const whatsappMessage =
                 "LUMERA WEBSITE INQUIRY\n\n" +
@@ -1005,19 +1090,19 @@
                 "Message:\n" + message;
 
 
-            // Encode message for URL
+            // Encode message for URL.
 
             const encodedMessage = encodeURIComponent(whatsappMessage);
 
 
-            // Create WhatsApp URL
+            // Create WhatsApp URL.
 
             const whatsappURL =
                 "https://wa.me/" + phoneNumber +
                 "?text=" + encodedMessage;
 
 
-            // Open WhatsApp
+            // Open WhatsApp.
 
             const whatsappWindow = window.open(
                 whatsappURL,
@@ -1026,7 +1111,7 @@
             );
 
 
-            // Fallback if the browser blocks the new tab
+            // Fallback if the browser blocks the new tab.
 
             if (!whatsappWindow) {
 

@@ -6,9 +6,54 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="description" content="Discover LUMERA — An Era of Light. Explore affordable luxury fragrances created to express individuality and character.">
+    <!-- PRIMARY SEO METADATA -->
+    <title>LUMERA Fragrances | Affordable Luxury Perfumes</title>
+    <meta name="description" content="Discover LUMERA Fragrances, an affordable luxury perfume brand offering distinctive scents for women, men and unisex wear. Explore the collection.">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://maygroup266-droid.github.io/LUMERA-Official/">
 
-    <title>LUMERA | An Era of Light</title>
+    <!-- BRAND IDENTITY AND BROWSER APPEARANCE -->
+    <meta name="application-name" content="LUMERA Fragrances">
+    <meta name="theme-color" content="#F7F4EE">
+    <link rel="icon" type="image/png" href="https://maygroup266-droid.github.io/LUMERA-Official/logo.png">
+
+    <!-- SOCIAL SHARING PREVIEWS -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="LUMERA Fragrances">
+    <meta property="og:title" content="LUMERA Fragrances | Affordable Luxury Perfumes">
+    <meta property="og:description" content="Discover distinctive LUMERA fragrances for women, men and unisex wear. An affordable luxury fragrance experience built around individuality, quality and trust.">
+    <meta property="og:url" content="https://maygroup266-droid.github.io/LUMERA-Official/">
+    <meta property="og:image" content="https://maygroup266-droid.github.io/LUMERA-Official/hero.png">
+    <meta property="og:image:alt" content="LUMERA Fragrances — An Era of Light">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="LUMERA Fragrances | Affordable Luxury Perfumes">
+    <meta name="twitter:description" content="Explore distinctive LUMERA perfumes for women, men and unisex wear.">
+    <meta name="twitter:image" content="https://maygroup266-droid.github.io/LUMERA-Official/hero.png">
+
+    <!-- STRUCTURED DATA -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://maygroup266-droid.github.io/LUMERA-Official/#website",
+          "url": "https://maygroup266-droid.github.io/LUMERA-Official/",
+          "name": "LUMERA Fragrances",
+          "alternateName": "LUMERA",
+          "inLanguage": "en"
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://maygroup266-droid.github.io/LUMERA-Official/#organization",
+          "name": "LUMERA Fragrances",
+          "alternateName": "LUMERA",
+          "url": "https://maygroup266-droid.github.io/LUMERA-Official/",
+          "logo": "https://maygroup266-droid.github.io/LUMERA-Official/logo.png"
+        }
+      ]
+    }
+    </script>
 
     <style>
 
@@ -206,14 +251,13 @@
             margin-bottom: 22px;
         }
 
-       .product-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    padding: 0;
-    display: block;
-}
-        
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 0;
+            display: block;
+        }
 
         .product-placeholder {
             color: #a88955;
@@ -474,7 +518,7 @@
             transform: translateY(0);
         }
 
-        /* Staggered animation delays */
+        /* STAGGERED ANIMATION DELAYS */
 
         .product-card:nth-child(1) {
             transition-delay: 0s;
@@ -513,7 +557,7 @@
         }
 
 
-        /* Respect reduced-motion preferences */
+        /* RESPECT REDUCED-MOTION PREFERENCES */
 
         @media (prefers-reduced-motion: reduce) {
 
@@ -771,7 +815,7 @@
             <div class="hero-image">
                 <img
                     src="hero.png"
-                    alt="LUMERA — An Era of Light, fragrance collection"
+                    alt="LUMERA Fragrances — An Era of Light perfume collection"
                 >
             </div>
 
@@ -786,14 +830,15 @@
                 THE LUMERA SELECTION
             </p>
 
-            <h2 class="featured-heading">
-                Discover Your Signature Scent
-            </h2>
+            <h1 class="featured-heading">
+                LUMERA Fragrances
+            </h1>
 
             <p class="featured-description">
-                Every fragrance tells a story.
-                Explore a selection of scents created
+                Discover affordable luxury perfumes created
                 to express individuality and character.
+                Explore distinctive fragrances for women,
+                men and unisex wear.
             </p>
 
 
@@ -1177,17 +1222,17 @@
         }
 
 
-        // Update counts when the page loads.
+        // UPDATE COUNTS WHEN THE PAGE LOADS
 
         updateNavigationCounts();
 
 
-        // Update counts when changes happen in another tab.
+        // UPDATE COUNTS WHEN CHANGES HAPPEN IN ANOTHER TAB
 
         window.addEventListener("storage", updateNavigationCounts);
 
 
-        // Update counts when returning to this page.
+        // UPDATE COUNTS WHEN RETURNING TO THIS PAGE
 
         window.addEventListener("pageshow", updateNavigationCounts);
 
