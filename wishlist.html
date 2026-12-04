@@ -6,14 +6,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Wishlist | LUMERA Fragrances — An Era of Light</title>
+    <!-- PRIMARY SEO -->
+    <title>Wishlist | LUMERAX Fragrances</title>
 
-    <meta name="description" content="Save your favourite LUMERA Fragrances in your personal wishlist. Explore our affordable-luxury fragrance collection and keep the scents you love close.">
+    <meta name="description" content="Save your favourite LUMERAX Fragrances in your personal wishlist. Explore distinctive affordable luxury perfumes and keep the scents you love close.">
 
     <meta name="robots" content="noindex, follow">
 
     <meta name="theme-color" content="#F7F4EE">
-    <meta name="application-name" content="LUMERA Fragrances">
+    <meta name="application-name" content="LUMERAX Fragrances">
 
     <link rel="icon" type="image/png" href="https://maygroup266-droid.github.io/LUMERA-Official/logo.png">
     <link rel="canonical" href="https://maygroup266-droid.github.io/LUMERA-Official/wishlist.html">
@@ -568,14 +569,12 @@
 <body>
 
 
-    <!-- ==============================
-         NAVBAR
-    ============================== -->
+    <!-- NAVBAR -->
 
     <header class="navbar">
 
-        <a href="home.html" class="logo">
-            <img src="logo.png" alt="LUMERA Fragrances Logo">
+        <a href="home.html" class="logo" aria-label="LUMERAX Home">
+            <img src="logo.png" alt="LUMERAX Fragrances logo">
         </a>
 
         <ul class="nav-links">
@@ -589,7 +588,7 @@
 
         <div class="nav-actions">
 
-            <a href="wishlist.html" class="active">
+            <a href="wishlist.html" class="active" aria-current="page">
                 WISHLIST <span class="wishlist-count">0</span>
             </a>
 
@@ -602,68 +601,66 @@
     </header>
 
 
-    <!-- ==============================
-         WISHLIST HERO
-    ============================== -->
+    <!-- WISHLIST HERO -->
 
-    <section class="page-hero">
+    <main>
 
-        <div class="small-heading">
-            YOUR PERSONAL COLLECTION
-        </div>
+        <section class="page-hero">
 
-        <h1>MY WISHLIST</h1>
+            <div class="small-heading">
+                YOUR PERSONAL COLLECTION
+            </div>
 
-        <p>
-            Keep the fragrances you love close.
-            Your favourite scents, all in one place.
-        </p>
-
-    </section>
-
-
-    <!-- ==============================
-         WISHLIST CONTENT
-    ============================== -->
-
-    <section class="wishlist-section">
-
-        <div class="section-heading">
-
-            <h2>Saved Fragrances</h2>
-
-            <span class="item-total" id="item-total">
-                0 Items
-            </span>
-
-        </div>
-
-        <div class="wishlist-grid" id="wishlist-grid"></div>
-
-
-        <div class="empty-wishlist" id="empty-wishlist" style="display: none;">
-
-            <div class="heart">♡</div>
-
-            <h2>Your Wishlist Is Empty</h2>
+            <h1>MY WISHLIST</h1>
 
             <p>
-                You haven't saved any fragrances yet.<br>
-                Explore our collection and find a scent worth keeping.
+                Keep the fragrances you love close.
+                Your favourite scents, all in one place.
             </p>
 
-            <a href="shop.html" class="shop-link">
-                EXPLORE COLLECTION
-            </a>
-
-        </div>
-
-    </section>
+        </section>
 
 
-    <!-- ==============================
-         FOOTER
-    ============================== -->
+        <!-- WISHLIST CONTENT -->
+
+        <section class="wishlist-section">
+
+            <div class="section-heading">
+
+                <h2>Saved Fragrances</h2>
+
+                <span class="item-total" id="item-total">
+                    0 Items
+                </span>
+
+            </div>
+
+            <div class="wishlist-grid" id="wishlist-grid"></div>
+
+
+            <div class="empty-wishlist" id="empty-wishlist" style="display: none;">
+
+                <div class="heart" aria-hidden="true">♡</div>
+
+                <h2>Your Wishlist Is Empty</h2>
+
+                <p>
+                    You haven't saved any fragrances yet.<br>
+                    Explore our collection and find a scent worth keeping.
+                </p>
+
+                <a href="shop.html" class="shop-link">
+                    EXPLORE COLLECTION
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
 
     <footer>
 
@@ -671,11 +668,11 @@
 
             <div class="footer-brand">
 
-                <a href="home.html">
-                    <img src="logo.png" alt="LUMERA Fragrances Logo">
+                <a href="home.html" aria-label="LUMERAX Home">
+                    <img src="logo.png" alt="LUMERAX Fragrances logo">
                 </a>
 
-                <p>LUMERA — AN ERA OF LIGHT</p>
+                <p>LUMERAX — ILLUMINATE YOUR IDENTITY.</p>
 
             </div>
 
@@ -711,7 +708,7 @@
         <div class="footer-bottom">
 
             <p>
-                © 2026 LUMERA. ALL RIGHTS RESERVED.
+                © 2026 LUMERAX FRAGRANCES. ALL RIGHTS RESERVED.
             </p>
 
         </div>
@@ -719,9 +716,7 @@
     </footer>
 
 
-    <!-- ==============================
-         JAVASCRIPT
-    ============================== -->
+    <!-- JAVASCRIPT -->
 
     <script>
 
@@ -733,9 +728,7 @@
         const itemTotal = document.getElementById("item-total");
 
 
-        // ==============================
         // PRODUCT IMAGE MAPPING
-        // ==============================
 
         const fragranceImages = {
 
@@ -781,7 +774,6 @@
                 .trim()
                 .toUpperCase();
 
-            // 50 ML AND 30 ML
 
             if (
                 size.includes("50") ||
@@ -792,8 +784,6 @@
 
             }
 
-
-            // DETERMINE PRODUCT CATEGORY
 
             let gender = "";
 
@@ -811,8 +801,6 @@
 
             }
 
-
-            // 15 ML AND 10 ML
 
             if (size.includes("15")) {
 
@@ -832,9 +820,7 @@
         }
 
 
-        // ==============================
         // GET WISHLIST
-        // ==============================
 
         function getWishlist() {
 
@@ -853,23 +839,50 @@
         }
 
 
-        // ==============================
         // SAVE WISHLIST
-        // ==============================
 
         function saveWishlist(wishlist) {
 
-            localStorage.setItem(
-                WISHLIST_KEY,
-                JSON.stringify(wishlist)
-            );
+            try {
+
+                localStorage.setItem(
+                    WISHLIST_KEY,
+                    JSON.stringify(wishlist)
+                );
+
+                return true;
+
+            } catch (error) {
+
+                alert("Unable to update your wishlist. Please check your browser storage settings.");
+
+                return false;
+
+            }
 
         }
 
 
-        // ==============================
+        // GET CART
+
+        function getCart() {
+
+            try {
+
+                const data = JSON.parse(localStorage.getItem(CART_KEY));
+
+                return Array.isArray(data) ? data : [];
+
+            } catch (error) {
+
+                return [];
+
+            }
+
+        }
+
+
         // UPDATE NAVBAR COUNTS
-        // ==============================
 
         function updateCounts() {
 
@@ -882,20 +895,7 @@
             });
 
 
-            let cart = [];
-
-            try {
-
-                const data = JSON.parse(localStorage.getItem(CART_KEY));
-
-                cart = Array.isArray(data) ? data : [];
-
-            } catch (error) {
-
-                cart = [];
-
-            }
-
+            const cart = getCart();
 
             const cartQuantity = cart.reduce((total, item) => {
 
@@ -913,9 +913,7 @@
         }
 
 
-        // ==============================
         // DISPLAY WISHLIST
-        // ==============================
 
         function displayWishlist() {
 
@@ -948,7 +946,7 @@
 
             wishlist.forEach((product, index) => {
 
-                const card = document.createElement("div");
+                const card = document.createElement("article");
 
                 card.className = "wishlist-card";
 
@@ -968,7 +966,10 @@
 
                     bottleImage.src = imageFile;
 
-                    bottleImage.alt = product.name + " " + product.size;
+                    bottleImage.alt =
+                        "LUMERAX " + product.name + " " + product.size + " perfume";
+
+                    bottleImage.loading = "lazy";
 
                     bottleImage.onerror = function () {
 
@@ -999,13 +1000,13 @@
                 category.className = "product-category";
 
                 category.textContent =
-                    product.category || "LUMERA COLLECTION";
+                    product.category || "LUMERAX COLLECTION";
 
 
                 const name = document.createElement("h3");
 
                 name.textContent =
-                    product.name || "LUMERA Fragrance";
+                    product.name || "LUMERAX Fragrance";
 
 
                 const size = document.createElement("p");
@@ -1043,6 +1044,8 @@
 
                 addButton.className = "action-button";
 
+                addButton.type = "button";
+
                 addButton.textContent = "ADD TO CART";
 
                 addButton.addEventListener("click", function () {
@@ -1058,6 +1061,8 @@
 
                 removeButton.className =
                     "action-button remove-button";
+
+                removeButton.type = "button";
 
                 removeButton.textContent = "REMOVE";
 
@@ -1096,9 +1101,7 @@
         }
 
 
-        // ==============================
         // REMOVE FROM WISHLIST
-        // ==============================
 
         function removeFromWishlist(index) {
 
@@ -1106,33 +1109,20 @@
 
             wishlist.splice(index, 1);
 
-            saveWishlist(wishlist);
+            if (saveWishlist(wishlist)) {
 
-            displayWishlist();
+                displayWishlist();
+
+            }
 
         }
 
 
-        // ==============================
         // ADD TO CART
-        // ==============================
 
         function addToCart(product) {
 
-            let cart = [];
-
-            try {
-
-                const data = JSON.parse(localStorage.getItem(CART_KEY));
-
-                cart = Array.isArray(data) ? data : [];
-
-            } catch (error) {
-
-                cart = [];
-
-            }
-
+            const cart = getCart();
 
             const existingProduct = cart.find(item => {
 
@@ -1146,10 +1136,15 @@
                 existingProduct.quantity =
                     (Number(existingProduct.quantity) || 0) + 1;
 
-                // KEEP THE PRODUCT IMAGE
+                existingProduct.price = product.price;
 
-                existingProduct.image =
-                    getProductImage(product);
+                existingProduct.name = product.name;
+
+                existingProduct.category = product.category;
+
+                existingProduct.size = product.size;
+
+                existingProduct.image = getProductImage(product);
 
             } else {
 
@@ -1174,27 +1169,34 @@
             }
 
 
-            localStorage.setItem(
-                CART_KEY,
-                JSON.stringify(cart)
-            );
+            try {
 
-            updateCounts();
+                localStorage.setItem(
+                    CART_KEY,
+                    JSON.stringify(cart)
+                );
 
-            alert(product.name + " has been added to your cart!");
+                updateCounts();
+
+                alert(product.name + " has been added to your cart!");
+
+            } catch (error) {
+
+                alert("Unable to update your cart. Please check your browser storage settings.");
+
+            }
 
         }
 
 
-        // ==============================
         // STORAGE SYNCHRONIZATION
-        // ==============================
 
         window.addEventListener("storage", function (event) {
 
             if (
                 event.key === WISHLIST_KEY ||
-                event.key === CART_KEY
+                event.key === CART_KEY ||
+                event.key === null
             ) {
 
                 displayWishlist();
@@ -1204,9 +1206,7 @@
         });
 
 
-        // ==============================
         // INITIAL DISPLAY
-        // ==============================
 
         window.addEventListener("pageshow", displayWishlist);
 
