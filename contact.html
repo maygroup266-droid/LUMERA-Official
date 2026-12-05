@@ -9,21 +9,21 @@
     <!-- PRIMARY SEO -->
     <title>Contact LUMERAX Fragrances | Customer Support & Inquiries</title>
 
-    <meta name="description" content="Get in touch with LUMERAX Fragrances for product inquiries, fragrance information, feedback, and customer assistance. Discover a premium fragrance experience built around quality and trust.">
+    <meta name="description" content="Get in touch with LUMERAX Fragrances for product inquiries, fragrance information, feedback, and customer assistance. Discover an affordable luxury fragrance experience built around quality and trust.">
 
     <meta name="keywords" content="LUMERAX, LUMERAX Fragrances, contact LUMERAX, perfume inquiries Pakistan, fragrance customer support, affordable luxury perfumes">
 
     <meta name="author" content="LUMERAX Fragrances">
+    <meta name="application-name" content="LUMERAX Fragrances">
+    <meta name="theme-color" content="#F7F4EE">
 
     <meta name="robots" content="index, follow, max-image-preview:large">
 
     <link rel="canonical" href="https://maygroup266-droid.github.io/LUMERA-Official/contact.html">
 
-    <meta name="application-name" content="LUMERAX Fragrances">
-    <meta name="theme-color" content="#F7F4EE">
-
     <!-- FAVICON -->
     <link rel="icon" type="image/png" href="https://maygroup266-droid.github.io/LUMERA-Official/logo.png">
+    <link rel="apple-touch-icon" href="https://maygroup266-droid.github.io/LUMERA-Official/logo.png">
 
     <!-- OPEN GRAPH -->
     <meta property="og:type" content="website">
@@ -32,6 +32,7 @@
     <meta property="og:description" content="Have a question about LUMERAX Fragrances? Contact us for product inquiries, fragrance information, feedback, and customer assistance.">
     <meta property="og:url" content="https://maygroup266-droid.github.io/LUMERA-Official/contact.html">
     <meta property="og:image" content="https://maygroup266-droid.github.io/LUMERA-Official/hero.png">
+    <meta property="og:image:alt" content="LUMERAX Fragrances — Illuminate Your Identity">
 
     <!-- TWITTER / SOCIAL SHARING -->
     <meta name="twitter:card" content="summary_large_image">
@@ -96,6 +97,12 @@
             color: inherit;
         }
 
+        button,
+        input,
+        textarea {
+            font-family: inherit;
+        }
+
 
         /* ==============================
            NAVBAR
@@ -106,12 +113,18 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 20px;
             padding: 12px 50px;
             background-color: #ffffff;
             border-bottom: 1px solid #eeeeee;
             position: sticky;
             top: 0;
             z-index: 1000;
+        }
+
+        .logo {
+            display: inline-flex;
+            flex-shrink: 0;
         }
 
         .logo img {
@@ -148,12 +161,14 @@
             display: flex;
             align-items: center;
             gap: 18px;
+            flex-shrink: 0;
         }
 
         .nav-actions a {
             color: #222222;
             font-size: 13px;
             transition: color 0.3s ease;
+            white-space: nowrap;
         }
 
         .nav-actions a:hover {
@@ -162,8 +177,16 @@
 
         .wishlist-count,
         .cart-count {
-            color: #a88955;
-            font-size: 11px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 19px;
+            height: 19px;
+            padding: 0 5px;
+            border-radius: 50%;
+            background-color: #a88955;
+            color: #ffffff;
+            font-size: 10px;
             font-weight: bold;
             margin-left: 3px;
         }
@@ -199,7 +222,7 @@
             margin-bottom: 20px;
         }
 
-        .contact-hero p {
+        .contact-hero > p {
             max-width: 550px;
             font-size: 14px;
             line-height: 1.9;
@@ -221,6 +244,7 @@
 
         .contact-info {
             padding-top: 15px;
+            min-width: 0;
         }
 
         .section-label {
@@ -261,10 +285,12 @@
         .contact-detail a {
             font-size: 14px;
             color: #393631;
+            line-height: 1.8;
         }
 
         .contact-detail a {
-            transition: 0.3s ease;
+            transition: color 0.3s ease;
+            overflow-wrap: anywhere;
         }
 
         .contact-detail a:hover {
@@ -315,12 +341,12 @@
             max-width: 100%;
             padding: 15px;
             border: 1px solid #C9B99F;
+            border-radius: 0;
             background-color: #F7F4EE;
-            font-family: Arial, sans-serif;
             font-size: 13px;
             color: #242321;
             outline: none;
-            transition: 0.3s ease;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
         }
 
         .form-group input:focus,
@@ -343,7 +369,7 @@
             font-size: 11px;
             letter-spacing: 2px;
             cursor: pointer;
-            transition: 0.3s ease;
+            transition: background-color 0.3s ease, border-color 0.3s ease;
         }
 
         .submit-btn:hover {
@@ -368,7 +394,7 @@
            FOOTER
         ============================== */
 
-        footer {
+        .footer {
             background-color: #242321;
             color: #F7F4EE;
             padding: 65px 8% 25px;
@@ -385,6 +411,8 @@
 
         .footer-brand img {
             width: 120px;
+            height: 120px;
+            object-fit: contain;
             margin-bottom: 20px;
         }
 
@@ -407,7 +435,7 @@
             font-size: 12px;
             color: #C9C5BD;
             margin-bottom: 14px;
-            transition: 0.3s ease;
+            transition: color 0.3s ease;
         }
 
         .footer-column a:hover {
@@ -448,9 +476,7 @@
         .reveal-enabled .reveal {
             opacity: 0;
             transform: translateY(35px);
-            transition:
-                opacity 0.8s ease,
-                transform 0.8s ease;
+            transition: opacity 0.8s ease, transform 0.8s ease;
         }
 
         .reveal-enabled .reveal.active {
@@ -494,15 +520,19 @@
             .navbar {
                 padding: 12px 20px;
                 flex-wrap: wrap;
+                justify-content: center;
                 gap: 15px;
             }
 
             .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
                 gap: 15px;
             }
 
             .nav-actions {
-                gap: 12px;
+                justify-content: center;
+                gap: 15px;
             }
 
             .contact-hero h1 {
@@ -531,27 +561,52 @@
 
             .navbar {
                 justify-content: center;
+                padding: 12px 15px;
+            }
+
+            .logo img {
+                width: 58px;
+                height: 58px;
             }
 
             .nav-links {
-                flex-wrap: wrap;
-                justify-content: center;
+                width: 100%;
+                gap: 12px 18px;
+            }
+
+            .nav-links a {
+                font-size: 12px;
             }
 
             .nav-actions {
-                justify-content: center;
+                width: 100%;
+                gap: 25px;
+            }
+
+            .nav-actions a {
+                font-size: 12px;
             }
 
             .contact-hero {
                 min-height: 280px;
+                padding: 55px 18px;
             }
 
             .contact-hero h1 {
                 font-size: 34px;
+                letter-spacing: 2px;
             }
 
-            .contact-hero p {
+            .contact-hero > p {
                 font-size: 12px;
+            }
+
+            .contact-section {
+                padding: 55px 6%;
+            }
+
+            .contact-info h2 {
+                font-size: 30px;
             }
 
             .contact-form {
@@ -571,7 +626,7 @@
                 gap: 35px;
             }
 
-            footer {
+            .footer {
                 padding: 50px 7% 25px;
             }
 
@@ -585,7 +640,7 @@
             }
 
             .nav-links {
-                gap: 11px;
+                gap: 10px;
             }
 
             .nav-links a,
@@ -594,11 +649,15 @@
             }
 
             .contact-section {
-                padding: 55px 5%;
+                padding: 50px 5%;
             }
 
             .contact-form {
                 padding: 22px 15px;
+            }
+
+            .contact-hero h1 {
+                font-size: 29px;
             }
 
         }
@@ -631,6 +690,7 @@
         }
 
     </style>
+
 </head>
 
 <body>
@@ -733,7 +793,6 @@
                     feedback, and experiences.
                 </p>
 
-
                 <div class="contact-detail">
 
                     <h3>EMAIL</h3>
@@ -743,7 +802,6 @@
                     </a>
 
                 </div>
-
 
                 <div class="contact-detail">
 
@@ -788,7 +846,6 @@
 
                     </div>
 
-
                     <div class="form-group">
 
                         <label for="email">EMAIL ADDRESS</label>
@@ -805,7 +862,6 @@
 
                     </div>
 
-
                     <div class="form-group">
 
                         <label for="subject">SUBJECT</label>
@@ -821,7 +877,6 @@
 
                     </div>
 
-
                     <div class="form-group">
 
                         <label for="message">YOUR MESSAGE</label>
@@ -836,15 +891,14 @@
 
                     </div>
 
-
                     <button type="submit" class="submit-btn">
                         SEND MESSAGE
                     </button>
 
                     <p class="form-note">
-                        After clicking Send Message, WhatsApp will open
-                        with your message ready to send. Please press
-                        Send in WhatsApp to complete your inquiry.
+                        WhatsApp will open with your message prepared.
+                        Please press Send in WhatsApp to complete
+                        your inquiry.
                     </p>
 
                 </form>
@@ -860,7 +914,7 @@
          FOOTER
     ============================== -->
 
-    <footer>
+    <footer class="footer">
 
         <div class="footer-content">
 
@@ -874,7 +928,6 @@
 
             </div>
 
-
             <div class="footer-column">
 
                 <h3>EXPLORE</h3>
@@ -886,7 +939,6 @@
 
             </div>
 
-
             <div class="footer-column">
 
                 <h3>CUSTOMER CARE</h3>
@@ -896,12 +948,13 @@
                     We're here to help you.
                 </p>
 
-                <a href="contact.html">GET IN TOUCH</a>
+                <a href="mailto:maygroup266@gmail.com">
+                    EMAIL US
+                </a>
 
             </div>
 
         </div>
-
 
         <div class="footer-bottom">
 
@@ -921,7 +974,7 @@
     <script>
 
         /* ==============================
-           SCROLL REVEAL ANIMATION
+           SCROLL REVEAL
         ============================== */
 
         const revealElements = document.querySelectorAll(".reveal");
@@ -930,34 +983,33 @@
             "(prefers-reduced-motion: reduce)"
         ).matches;
 
-
         if ("IntersectionObserver" in window && !reducedMotion) {
 
             document.body.classList.add("reveal-enabled");
 
-            const observer = new IntersectionObserver((entries) => {
+            const observer = new IntersectionObserver(
+                (entries) => {
 
-                entries.forEach((entry) => {
+                    entries.forEach((entry) => {
 
-                    if (entry.isIntersecting) {
+                        if (entry.isIntersecting) {
 
-                        entry.target.classList.add("active");
+                            entry.target.classList.add("active");
 
-                        observer.unobserve(entry.target);
+                            observer.unobserve(entry.target);
 
-                    }
+                        }
 
-                });
+                    });
 
-            }, {
-                threshold: 0.12
-            });
-
+                },
+                {
+                    threshold: 0.12
+                }
+            );
 
             revealElements.forEach((element) => {
-
                 observer.observe(element);
-
             });
 
         }
@@ -991,42 +1043,33 @@
             const wishlist = readLocalStorage("lumeraWishlist");
             const cart = readLocalStorage("lumeraCart");
 
-
             const wishlistCount = Array.isArray(wishlist)
                 ? wishlist.length
                 : 0;
 
-
-            const totalCartQuantity = Array.isArray(cart)
+            const cartCount = Array.isArray(cart)
                 ? cart.reduce((total, item) => {
                     return total + (Number(item.quantity) || 0);
                 }, 0)
                 : 0;
 
+            document.querySelectorAll(".wishlist-count").forEach(
+                (counter) => {
+                    counter.textContent = wishlistCount;
+                }
+            );
 
-            document.querySelectorAll(".wishlist-count").forEach((counter) => {
-                counter.textContent = wishlistCount;
-            });
-
-
-            document.querySelectorAll(".cart-count").forEach((counter) => {
-                counter.textContent = totalCartQuantity;
-            });
+            document.querySelectorAll(".cart-count").forEach(
+                (counter) => {
+                    counter.textContent = cartCount;
+                }
+            );
 
         }
 
-
-        // Update counts when page loads.
-
         updateNavbarCounts();
 
-
-        // Update when another tab changes the cart or wishlist.
-
         window.addEventListener("storage", updateNavbarCounts);
-
-
-        // Update when returning to this page.
 
         window.addEventListener("pageshow", updateNavbarCounts);
 
@@ -1041,9 +1084,6 @@
 
             event.preventDefault();
 
-
-            // Get customer information.
-
             const name = document.getElementById("name").value.trim();
 
             const email = document.getElementById("email").value.trim();
@@ -1052,8 +1092,6 @@
 
             const message = document.getElementById("message").value.trim();
 
-
-            // Prevent empty values after trimming.
 
             if (!name || !email || !subject || !message) {
 
@@ -1064,53 +1102,29 @@
             }
 
 
-            // WhatsApp number in international format.
-
             const phoneNumber = "923334554075";
 
 
-            // Prepare WhatsApp message.
-
             const whatsappMessage =
                 "LUMERAX WEBSITE INQUIRY\n\n" +
-
                 "Name: " + name + "\n" +
-
                 "Email: " + email + "\n" +
-
                 "Subject: " + subject + "\n\n" +
-
                 "Message:\n" + message;
 
 
-            // Encode message for URL.
-
-            const encodedMessage = encodeURIComponent(whatsappMessage);
-
-
-            // Create WhatsApp URL.
-
             const whatsappURL =
-                "https://wa.me/" + phoneNumber +
-                "?text=" + encodedMessage;
+                "https://wa.me/" +
+                phoneNumber +
+                "?text=" +
+                encodeURIComponent(whatsappMessage);
 
 
-            // Open WhatsApp.
-
-            const whatsappWindow = window.open(
+            window.open(
                 whatsappURL,
                 "_blank",
                 "noopener,noreferrer"
             );
-
-
-            // Fallback if the browser blocks the new tab.
-
-            if (!whatsappWindow) {
-
-                window.location.href = whatsappURL;
-
-            }
 
         });
 

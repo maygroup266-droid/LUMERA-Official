@@ -1,28 +1,28 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!-- PRIMARY SEO -->
-    <title>LUMERAX Fragrances | Shop Affordable Luxury Perfumes</title>
+    <title>Shop LUMERAX Fragrances | Affordable Luxury Perfumes</title>
 
     <meta name="description" content="Explore LUMERAX Fragrances, an affordable luxury perfume collection featuring distinctive scents for women, men and unisex wear. LUMERAX — Illuminate Your Identity. Discover your signature fragrance.">
 
     <meta name="keywords" content="LUMERAX, LUMERAX Fragrances, affordable luxury perfumes, perfumes in Pakistan, men's perfumes, women's perfumes, unisex fragrances, signature scents">
 
     <meta name="author" content="LUMERAX Fragrances">
-
+    <meta name="application-name" content="LUMERAX Fragrances">
+    <meta name="theme-color" content="#F7F4EE">
     <meta name="robots" content="index, follow, max-image-preview:large">
 
     <link rel="canonical" href="https://maygroup266-droid.github.io/LUMERA-Official/shop.html">
 
-    <meta name="application-name" content="LUMERAX Fragrances">
-    <meta name="theme-color" content="#F7F4EE">
-
     <!-- FAVICON -->
     <link rel="icon" type="image/png" href="https://maygroup266-droid.github.io/LUMERA-Official/logo.png">
+    <link rel="apple-touch-icon" href="https://maygroup266-droid.github.io/LUMERA-Official/logo.png">
 
     <!-- OPEN GRAPH -->
     <meta property="og:type" content="website">
@@ -31,10 +31,11 @@
     <meta property="og:description" content="Discover distinctive fragrances for women, men and unisex wear. Explore the LUMERAX affordable luxury collection. Illuminate Your Identity.">
     <meta property="og:url" content="https://maygroup266-droid.github.io/LUMERA-Official/shop.html">
     <meta property="og:image" content="https://maygroup266-droid.github.io/LUMERA-Official/hero.png">
+    <meta property="og:image:alt" content="LUMERAX Fragrances — Illuminate Your Identity">
 
-    <!-- TWITTER / SOCIAL SHARING -->
+    <!-- TWITTER -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="LUMERAX Fragrances | Shop the Collection">
+    <meta name="twitter:title" content="Shop LUMERAX Fragrances | Affordable Luxury Perfumes">
     <meta name="twitter:description" content="Explore distinctive affordable luxury perfumes by LUMERAX. Illuminate Your Identity.">
     <meta name="twitter:image" content="https://maygroup266-droid.github.io/LUMERA-Official/hero.png">
 
@@ -43,7 +44,7 @@
     {
         "@context": "https://schema.org",
         "@type": "CollectionPage",
-        "name": "LUMERAX Fragrances",
+        "name": "Shop LUMERAX Fragrances",
         "description": "Explore the LUMERAX affordable luxury fragrance collection, featuring distinctive perfumes for women, men and unisex wear.",
         "url": "https://maygroup266-droid.github.io/LUMERA-Official/shop.html",
         "isPartOf": {
@@ -60,6 +61,11 @@
     </script>
 
     <style>
+
+        /* ==============================
+           GLOBAL STYLING
+        ============================== */
+
         * {
             margin: 0;
             padding: 0;
@@ -69,6 +75,7 @@
         html {
             width: 100%;
             overflow-x: hidden;
+            scroll-behavior: smooth;
         }
 
         body {
@@ -85,7 +92,15 @@
             color: inherit;
         }
 
-        /* NAVBAR */
+        button {
+            font-family: inherit;
+        }
+
+
+        /* ==============================
+           NAVBAR
+        ============================== */
+
         .navbar {
             width: 100%;
             display: flex;
@@ -97,6 +112,12 @@
             position: sticky;
             top: 0;
             z-index: 1000;
+            gap: 20px;
+        }
+
+        .logo {
+            display: inline-flex;
+            flex-shrink: 0;
         }
 
         .logo img {
@@ -134,12 +155,14 @@
             display: flex;
             align-items: center;
             gap: 18px;
+            flex-shrink: 0;
         }
 
         .nav-actions a {
             color: #222222;
             font-size: 13px;
             transition: color 0.3s ease;
+            white-space: nowrap;
         }
 
         .cart-count,
@@ -155,27 +178,38 @@
             background: #a88955;
             color: white;
             font-size: 10px;
+            font-weight: bold;
         }
 
-        /* SHOP HERO */
+
+        /* ==============================
+           SHOP HERO
+        ============================== */
+
         .shop-hero {
             background-color: #EAE3D7;
             text-align: center;
-            padding: 95px 25px;
+            padding: 105px 25px;
+            overflow: hidden;
         }
 
         .shop-label {
             color: #927344;
             font-size: 11px;
-            letter-spacing: 3px;
-            margin-bottom: 18px;
+            font-weight: bold;
+            letter-spacing: 4px;
+            margin-bottom: 22px;
+            animation: heroFadeUp 0.9s ease both;
         }
 
         .shop-heading {
-            font-size: 36px;
-            font-weight: normal;
+            font-family: Georgia, serif;
+            font-size: 43px;
+            font-weight: bold;
             letter-spacing: 3px;
-            margin-bottom: 18px;
+            line-height: 1.4;
+            margin-bottom: 20px;
+            animation: heroFadeUp 1s ease 0.12s both;
         }
 
         .shop-description {
@@ -183,19 +217,37 @@
             margin: 0 auto;
             color: #665F55;
             font-size: 14px;
+            font-weight: 500;
             line-height: 1.9;
+            animation: heroFadeUp 1s ease 0.25s both;
         }
 
-        /* SHOP SECTION */
+        @keyframes heroFadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(28px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+
+        /* ==============================
+           SHOP SECTION
+        ============================== */
+
         .shop-section {
-            padding: 80px 50px;
+            padding: 85px 50px;
             background-color: #ffffff;
         }
 
         .shop-section-heading {
             text-align: center;
-            font-size: 25px;
-            font-weight: normal;
+            font-size: 27px;
+            font-weight: bold;
             letter-spacing: 2px;
             margin-bottom: 15px;
         }
@@ -225,7 +277,11 @@
             padding-bottom: 4px;
         }
 
-        /* PRODUCT IMAGE CONTAINER */
+
+        /* ==============================
+           PRODUCT IMAGES
+        ============================== */
+
         .shop-image {
             width: 100%;
             height: 390px;
@@ -248,7 +304,6 @@
             letter-spacing: 3px;
         }
 
-        /* PRODUCT IMAGES */
         .shop-image img {
             width: 100%;
             height: 100%;
@@ -262,20 +317,22 @@
             color: #927344;
             font-size: 11px;
             line-height: 1.6;
-            margin: -10px 0 16px;
+            margin: -8px 0 16px;
             font-style: italic;
         }
 
         .shop-category {
             color: #a88955;
             font-size: 10px;
+            font-weight: bold;
             letter-spacing: 2px;
             margin-bottom: 10px;
         }
 
         .shop-product-name {
-            font-size: 19px;
-            font-weight: normal;
+            font-family: Georgia, serif;
+            font-size: 21px;
+            font-weight: bold;
             letter-spacing: 2px;
             margin-bottom: 10px;
         }
@@ -301,7 +358,11 @@
             margin-bottom: 22px;
         }
 
-        /* PRODUCT BUTTONS */
+
+        /* ==============================
+           PRODUCT BUTTONS
+        ============================== */
+
         .product-actions {
             display: flex;
             justify-content: center;
@@ -316,6 +377,7 @@
             background-color: #a88955;
             color: #ffffff;
             font-size: 10px;
+            font-weight: bold;
             letter-spacing: 1.3px;
             padding: 13px 20px;
             border: 1px solid #a88955;
@@ -327,6 +389,11 @@
             background-color: #70552f;
             border-color: #70552f;
             transform: translateY(-3px);
+        }
+
+        .shop-button:focus-visible {
+            outline: 3px solid #242321;
+            outline-offset: 3px;
         }
 
         .add-cart-button {
@@ -377,7 +444,35 @@
             margin-top: 5px;
         }
 
-        /* FOOTER */
+
+        /* ==============================
+           SCROLL REVEAL ANIMATIONS
+        ============================== */
+
+        .reveal {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-enabled .reveal {
+            opacity: 0;
+            transform: translateY(38px);
+            transition:
+                opacity 0.85s ease,
+                transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+            transition-delay: var(--reveal-delay, 0ms);
+        }
+
+        .reveal-enabled .reveal.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+
+        /* ==============================
+           FOOTER
+        ============================== */
+
         .footer {
             background-color: #242321;
             color: #ffffff;
@@ -421,7 +516,7 @@
             color: #c5a46c;
             font-size: 12px;
             letter-spacing: 2px;
-            font-weight: normal;
+            font-weight: bold;
             margin-bottom: 25px;
         }
 
@@ -475,24 +570,11 @@
             letter-spacing: 1px;
         }
 
-        /* SCROLL REVEAL */
-        .reveal {
-            opacity: 1;
-            transform: translateY(0);
-        }
 
-        .reveal-enabled .reveal {
-            opacity: 0;
-            transform: translateY(35px);
-            transition: opacity 0.8s ease, transform 0.8s ease;
-        }
+        /* ==============================
+           ACCESSIBILITY
+        ============================== */
 
-        .reveal-enabled .reveal.show {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* REDUCED MOTION */
         @media (prefers-reduced-motion: reduce) {
             *,
             *::before,
@@ -509,20 +591,50 @@
             }
         }
 
-        /* TABLET */
-        @media (max-width: 768px) {
+
+        /* ==============================
+           TABLET
+        ============================== */
+
+        @media (max-width: 1100px) {
             .navbar {
-                padding: 12px 20px;
-                flex-wrap: wrap;
-                gap: 15px;
+                padding: 12px 25px;
             }
 
             .nav-links {
-                gap: 15px;
+                gap: 18px;
             }
 
             .nav-actions {
                 gap: 12px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 12px 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .nav-actions {
+                justify-content: center;
+                gap: 18px;
+            }
+
+            .shop-hero {
+                padding: 80px 22px;
+            }
+
+            .shop-heading {
+                font-size: 36px;
             }
 
             .shop-section {
@@ -548,29 +660,72 @@
             }
         }
 
-        /* MOBILE */
+
+        /* ==============================
+           MOBILE
+        ============================== */
+
         @media (max-width: 480px) {
             .navbar {
                 justify-content: center;
+                padding: 12px 15px;
+                gap: 12px;
+            }
+
+            .logo img {
+                width: 58px;
+                height: 58px;
             }
 
             .nav-links {
+                width: 100%;
                 flex-wrap: wrap;
                 justify-content: center;
+                gap: 12px 18px;
+            }
+
+            .nav-links a {
+                font-size: 12px;
             }
 
             .nav-actions {
                 justify-content: center;
                 width: 100%;
+                gap: 25px;
+            }
+
+            .nav-actions a {
+                font-size: 12px;
             }
 
             .shop-hero {
                 padding: 65px 18px;
             }
 
+            .shop-label {
+                font-size: 10px;
+                letter-spacing: 3px;
+            }
+
             .shop-heading {
-                font-size: 27px;
-                line-height: 1.4;
+                font-size: 29px;
+                letter-spacing: 2px;
+            }
+
+            .shop-description {
+                font-size: 13px;
+            }
+
+            .shop-section {
+                padding: 50px 18px;
+            }
+
+            .shop-section-heading {
+                font-size: 23px;
+            }
+
+            .shop-section-description {
+                margin-bottom: 35px;
             }
 
             .shop-grid {
@@ -609,7 +764,11 @@
             }
         }
 
-        /* SMALL MOBILE */
+
+        /* ==============================
+           SMALL MOBILE
+        ============================== */
+
         @media (max-width: 360px) {
             .navbar {
                 padding: 12px 10px;
@@ -621,11 +780,15 @@
 
             .nav-links a,
             .nav-actions a {
-                font-size: 12px;
+                font-size: 11px;
             }
 
             .shop-section {
                 padding: 45px 15px;
+            }
+
+            .shop-heading {
+                font-size: 26px;
             }
 
             .shop-image {
@@ -637,12 +800,16 @@
                 font-size: 9px;
             }
         }
+
     </style>
 </head>
 
 <body>
 
-    <!-- NAVBAR -->
+    <!-- ==============================
+         NAVBAR
+    ============================== -->
+
     <header>
         <nav class="navbar" aria-label="Main navigation">
 
@@ -658,6 +825,7 @@
             </ul>
 
             <div class="nav-actions">
+
                 <a href="wishlist.html">
                     Wishlist <span class="wishlist-count">0</span>
                 </a>
@@ -665,18 +833,30 @@
                 <a href="cart.html">
                     Cart <span class="cart-count">0</span>
                 </a>
+
             </div>
 
         </nav>
     </header>
 
-    <!-- MAIN CONTENT -->
+
+    <!-- ==============================
+         MAIN CONTENT
+    ============================== -->
+
     <main>
 
-        <section class="shop-hero">
-            <p class="shop-label">LUMERAX — ILLUMINATE YOUR IDENTITY</p>
+        <!-- SHOP HERO -->
 
-            <h1 class="shop-heading">Shop LUMERAX Fragrances</h1>
+        <section class="shop-hero">
+
+            <p class="shop-label">
+                LUMERAX — ILLUMINATE YOUR IDENTITY
+            </p>
+
+            <h1 class="shop-heading">
+                Shop LUMERAX Fragrances
+            </h1>
 
             <p class="shop-description">
                 Explore the LUMERAX affordable luxury perfume collection.
@@ -684,28 +864,42 @@
                 unisex wear, created to express individuality,
                 character and emotion. Find the scent that speaks to you.
             </p>
+
         </section>
+
+
+        <!-- PRODUCT COLLECTION -->
 
         <section class="shop-section">
 
-            <h2 class="shop-section-heading">THE COLLECTION</h2>
+            <h2 class="shop-section-heading reveal">
+                THE COLLECTION
+            </h2>
 
-            <p class="shop-section-description">
+            <p class="shop-section-description reveal">
                 Six fragrances. Six expressions. One identity.
             </p>
 
-            <div class="shop-grid" id="shop-grid"></div>
+            <div
+                class="shop-grid"
+                id="shop-grid"
+                aria-label="LUMERAX perfume collection">
+            </div>
 
         </section>
 
     </main>
 
-    <!-- FOOTER -->
+
+    <!-- ==============================
+         FOOTER
+    ============================== -->
+
     <footer class="footer">
 
         <div class="footer-container">
 
-            <div class="footer-brand">
+            <div class="footer-brand reveal">
 
                 <a href="home.html" aria-label="LUMERAX Fragrances Home">
                     <img src="logo.png" alt="LUMERAX Fragrances logo">
@@ -724,7 +918,8 @@
 
             </div>
 
-            <div>
+            <div class="reveal">
+
                 <h3 class="footer-heading">EXPLORE</h3>
 
                 <ul class="footer-links">
@@ -733,9 +928,11 @@
                     <li><a href="story.html">Our Story</a></li>
                     <li><a href="contact.html">Contact</a></li>
                 </ul>
+
             </div>
 
-            <div>
+            <div class="reveal">
+
                 <h3 class="footer-heading">CUSTOMER CARE</h3>
 
                 <p class="footer-contact-text">
@@ -747,21 +944,28 @@
                 <a href="contact.html" class="footer-contact-link">
                     GET IN TOUCH
                 </a>
+
             </div>
 
         </div>
 
-        <div class="footer-bottom">
+        <div class="footer-bottom reveal">
             <p>© 2026 LUMERAX FRAGRANCES. ALL RIGHTS RESERVED.</p>
         </div>
 
     </footer>
 
-    <!-- PRODUCT, CART AND WISHLIST JAVASCRIPT -->
+
+    <!-- ==============================
+         JAVASCRIPT
+    ============================== -->
+
     <script>
 
         /* PRODUCT INFORMATION AND PRICES */
+
         const fragrances = [
+
             {
                 name: "DUSK",
                 category: "UNISEX",
@@ -833,31 +1037,35 @@
                     "10 ML": 900
                 }
             }
+
         ];
 
         const sizes = ["50 ML", "30 ML", "15 ML", "10 ML"];
 
         const shopGrid = document.getElementById("shop-grid");
 
-        /*
-           IMPORTANT:
-           These storage keys are intentionally unchanged.
-           This preserves existing customer cart and wishlist data.
-        */
+
+        /* STORAGE KEYS - KEEP THESE UNCHANGED */
+
         const CART_STORAGE_KEY = "lumeraCart";
         const WISHLIST_STORAGE_KEY = "lumeraWishlist";
 
-        /* IMAGE FILES */
+
+        /* PRODUCT IMAGE FILES */
+
         const fragranceImages = {
+
             "DUSK": "DUSK.png",
             "AMBER CLOUD": "AMBER CLOUD.png",
             "UNTAMED": "UNTAMED.png",
             "ELARA": "ELARA.png",
             "BLUE ECLIPSE": "BLUE ECLIPSE.png",
             "UNVEILED": "UNVEILED.png"
+
         };
 
         const categoryImages = {
+
             "15 ML": {
                 "WOMEN": "PINK.png",
                 "MEN": "BLUE.png",
@@ -869,9 +1077,12 @@
                 "MEN": "blue-10.png",
                 "UNISEX": "brown-10.png"
             }
+
         };
 
-        /* CREATE ELEMENT */
+
+        /* CREATE HTML ELEMENTS */
+
         function createElement(tag, className, text) {
 
             const element = document.createElement(tag);
@@ -885,9 +1096,12 @@
             }
 
             return element;
+
         }
 
-        /* PRICE FORMAT */
+
+        /* FORMAT PRICE */
+
         function formatPrice(price) {
 
             if (price === null || price === undefined) {
@@ -895,9 +1109,12 @@
             }
 
             return "Rs. " + Number(price).toLocaleString("en-PK");
+
         }
 
+
         /* GET PRODUCT PRICE */
+
         function getProductPrice(name, size) {
 
             const fragrance = fragrances.find(
@@ -909,204 +1126,29 @@
             }
 
             return fragrance.prices[size] ?? null;
+
         }
 
+
         /* GET PRODUCT IMAGE */
+
         function getProductImage(fragrance, size) {
 
             if (size === "50 ML" || size === "30 ML") {
-                return fragranceImages[fragrance.name];
+                return fragranceImages[fragrance.name] || "";
             }
 
             if (categoryImages[size]) {
-                return categoryImages[size][fragrance.category];
+                return categoryImages[size][fragrance.category] || "";
             }
 
-            return null;
+            return "";
+
         }
 
-        /* GENERATE PRODUCT CARDS */
-        fragrances.forEach((fragrance) => {
 
-            sizes.forEach((size) => {
+        /* READ CART */
 
-                const sizeCode = size.replace(" ML", "");
-
-                const productId =
-                    fragrance.name.toLowerCase().replace(/\s+/g, "-")
-                    + "-"
-                    + sizeCode;
-
-                const price = fragrance.prices[size];
-
-                const card = createElement("article", "shop-card reveal");
-
-                card.dataset.id = productId;
-                card.dataset.name = fragrance.name;
-                card.dataset.category = fragrance.category;
-                card.dataset.size = size;
-                card.dataset.price = price;
-
-                /* PRODUCT IMAGE */
-                const image = createElement("div", "shop-image");
-
-                const imageFile = getProductImage(fragrance, size);
-
-                if (imageFile) {
-
-                    const productImage = createElement("img");
-
-                    productImage.src = imageFile;
-                    productImage.alt =
-                        fragrance.name + " " + size + " perfume";
-
-                    productImage.loading = "lazy";
-
-                    productImage.onerror = () => {
-
-                        image.replaceChildren(
-                            createElement("span", "", fragrance.name)
-                        );
-
-                    };
-
-                    image.appendChild(productImage);
-
-                } else {
-
-                    image.appendChild(
-                        createElement("span", "", fragrance.name)
-                    );
-
-                }
-
-                /* 30 ML IMAGE NOTICE */
-                const imageNote = size === "30 ML"
-                    ? createElement(
-                        "p",
-                        "image-note",
-                        "Image shown is representative. Actual 30ml packaging may vary."
-                    )
-                    : null;
-
-                const category = createElement(
-                    "p",
-                    "shop-category",
-                    fragrance.category
-                );
-
-                const name = createElement(
-                    "h3",
-                    "shop-product-name",
-                    fragrance.name
-                );
-
-                const productSize = createElement(
-                    "p",
-                    "product-size",
-                    size
-                );
-
-                const productPrice = createElement(
-                    "p",
-                    "product-price",
-                    formatPrice(price)
-                );
-
-                const description = createElement(
-                    "p",
-                    "shop-product-description",
-                    fragrance.description
-                );
-
-                const actions = createElement(
-                    "div",
-                    "product-actions"
-                );
-
-                const cartButton = createElement(
-                    "button",
-                    "shop-button add-cart-button",
-                    "ADD TO CART"
-                );
-
-                cartButton.type = "button";
-
-                const buyButton = createElement(
-                    "a",
-                    "shop-button buy-now-button",
-                    "BUY NOW"
-                );
-
-                buyButton.target = "_blank";
-                buyButton.rel = "noopener noreferrer";
-
-                const wishlistButton = createElement(
-                    "button",
-                    "shop-button wishlist-button",
-                    "♡"
-                );
-
-                wishlistButton.type = "button";
-
-                wishlistButton.setAttribute(
-                    "aria-label",
-                    "Add to wishlist"
-                );
-
-                wishlistButton.setAttribute(
-                    "aria-pressed",
-                    "false"
-                );
-
-                wishlistButton.title = "Add to wishlist";
-
-                actions.appendChild(cartButton);
-                actions.appendChild(buyButton);
-                actions.appendChild(wishlistButton);
-
-                const cartFeedback = createElement(
-                    "p",
-                    "cart-feedback"
-                );
-
-                cartFeedback.setAttribute(
-                    "aria-live",
-                    "polite"
-                );
-
-                const wishlistFeedback = createElement(
-                    "p",
-                    "wishlist-feedback"
-                );
-
-                wishlistFeedback.setAttribute(
-                    "aria-live",
-                    "polite"
-                );
-
-                card.appendChild(image);
-
-                if (imageNote) {
-                    card.appendChild(imageNote);
-                }
-
-                card.appendChild(category);
-                card.appendChild(name);
-                card.appendChild(productSize);
-                card.appendChild(productPrice);
-                card.appendChild(description);
-                card.appendChild(actions);
-                card.appendChild(cartFeedback);
-                card.appendChild(wishlistFeedback);
-
-                shopGrid.appendChild(card);
-
-            });
-
-        });
-
-        /* GET CART */
         function getCart() {
 
             try {
@@ -1119,12 +1161,16 @@
 
             } catch (error) {
 
+                console.error("Unable to read cart:", error);
                 return [];
 
             }
+
         }
 
+
         /* SAVE CART */
+
         function saveCart(cart) {
 
             try {
@@ -1147,9 +1193,12 @@
                 return false;
 
             }
+
         }
 
-        /* GET WISHLIST */
+
+        /* READ WISHLIST */
+
         function getWishlist() {
 
             try {
@@ -1164,12 +1213,16 @@
 
             } catch (error) {
 
+                console.error("Unable to read wishlist:", error);
                 return [];
 
             }
+
         }
 
+
         /* SAVE WISHLIST */
+
         function saveWishlist(wishlist) {
 
             try {
@@ -1192,15 +1245,57 @@
                 return false;
 
             }
+
         }
 
+
+        /* UPDATE CART COUNTER */
+
+        function updateCartCount() {
+
+            const cart = getCart();
+
+            const totalItems = cart.reduce((sum, item) => {
+
+                return sum + Math.max(
+                    0,
+                    Number(item.quantity) || 0
+                );
+
+            }, 0);
+
+            document.querySelectorAll(".cart-count").forEach(
+                counter => {
+                    counter.textContent = totalItems;
+                }
+            );
+
+        }
+
+
+        /* UPDATE WISHLIST COUNTER */
+
+        function updateWishlistCount() {
+
+            const wishlist = getWishlist();
+
+            document.querySelectorAll(".wishlist-count").forEach(
+                counter => {
+                    counter.textContent = wishlist.length;
+                }
+            );
+
+        }
+
+
         /* REFRESH SAVED CART PRICES */
+
         function refreshCartPrices() {
 
             const cart = getCart();
             let changed = false;
 
-            cart.forEach((item) => {
+            cart.forEach(item => {
 
                 const currentPrice = getProductPrice(
                     item.name,
@@ -1225,13 +1320,15 @@
 
         }
 
+
         /* REFRESH SAVED WISHLIST PRICES */
+
         function refreshWishlistPrices() {
 
             const wishlist = getWishlist();
             let changed = false;
 
-            wishlist.forEach((item) => {
+            wishlist.forEach(item => {
 
                 const currentPrice = getProductPrice(
                     item.name,
@@ -1256,88 +1353,268 @@
 
         }
 
-        /* UPDATE CART COUNTER */
-        function updateCartCount() {
 
-            const cart = getCart();
+        /* UPDATE WISHLIST BUTTON APPEARANCE */
 
-            const totalItems = cart.reduce((sum, item) => {
-
-                return sum + (Number(item.quantity) || 0);
-
-            }, 0);
-
-            document.querySelectorAll(".cart-count").forEach(
-                (counter) => {
-
-                    counter.textContent = totalItems;
-
-                }
-            );
-
-        }
-
-        /* UPDATE WISHLIST COUNTER */
-        function updateWishlistCount() {
-
-            const wishlist = getWishlist();
-
-            document.querySelectorAll(".wishlist-count").forEach(
-                (counter) => {
-
-                    counter.textContent = wishlist.length;
-
-                }
-            );
-
-        }
-
-        /* UPDATE WISHLIST BUTTONS */
         function updateWishlistButtons() {
 
             const wishlist = getWishlist();
 
-            document.querySelectorAll(".shop-card").forEach(
-                (card) => {
+            document.querySelectorAll(".shop-card").forEach(card => {
 
-                    const button = card.querySelector(
-                        ".wishlist-button"
-                    );
+                const button = card.querySelector(
+                    ".wishlist-button"
+                );
 
-                    const isSaved = wishlist.some((item) => {
+                const isSaved = wishlist.some(item => {
+                    return item.id === card.dataset.id;
+                });
 
-                        return item.id === card.dataset.id;
+                button.classList.toggle("saved", isSaved);
 
-                    });
+                button.textContent = isSaved ? "♥" : "♡";
 
-                    button.classList.toggle("saved", isSaved);
+                button.setAttribute(
+                    "aria-pressed",
+                    isSaved ? "true" : "false"
+                );
 
-                    button.textContent = isSaved ? "♥" : "♡";
-
-                    button.setAttribute(
-                        "aria-pressed",
-                        isSaved ? "true" : "false"
-                    );
-
-                    button.setAttribute(
-                        "aria-label",
-                        isSaved
-                            ? "Remove from wishlist"
-                            : "Add to wishlist"
-                    );
-
-                    button.title = isSaved
+                button.setAttribute(
+                    "aria-label",
+                    isSaved
                         ? "Remove from wishlist"
-                        : "Add to wishlist";
+                        : "Add to wishlist"
+                );
 
-                }
-            );
+                button.title = isSaved
+                    ? "Remove from wishlist"
+                    : "Add to wishlist";
+
+            });
 
         }
 
+
+        /* CREATE PRODUCT CARDS */
+
+        function createProductCards() {
+
+            fragrances.forEach(fragrance => {
+
+                sizes.forEach(size => {
+
+                    const sizeCode = size.replace(" ML", "");
+
+                    const productId =
+                        fragrance.name.toLowerCase().replace(/\s+/g, "-")
+                        + "-"
+                        + sizeCode;
+
+                    const price = fragrance.prices[size];
+
+                    const card = createElement(
+                        "article",
+                        "shop-card reveal"
+                    );
+
+                    card.dataset.id = productId;
+                    card.dataset.name = fragrance.name;
+                    card.dataset.category = fragrance.category;
+                    card.dataset.size = size;
+                    card.dataset.price = price;
+
+
+                    /* PRODUCT IMAGE */
+
+                    const image = createElement(
+                        "div",
+                        "shop-image"
+                    );
+
+                    const imageFile = getProductImage(
+                        fragrance,
+                        size
+                    );
+
+                    if (imageFile) {
+
+                        const productImage = createElement("img");
+
+                        productImage.src = imageFile;
+
+                        productImage.alt =
+                            fragrance.name + " " + size + " perfume";
+
+                        productImage.loading = "lazy";
+                        productImage.decoding = "async";
+
+                        productImage.onerror = () => {
+
+                            image.replaceChildren(
+                                createElement(
+                                    "span",
+                                    "",
+                                    fragrance.name
+                                )
+                            );
+
+                        };
+
+                        image.appendChild(productImage);
+
+                    } else {
+
+                        image.appendChild(
+                            createElement("span", "", fragrance.name)
+                        );
+
+                    }
+
+                    card.appendChild(image);
+
+
+                    /* IMAGE NOTE */
+
+                    if (size === "30 ML") {
+
+                        card.appendChild(
+                            createElement(
+                                "p",
+                                "image-note",
+                                "Image shown is representative. Actual 30ml packaging may vary."
+                            )
+                        );
+
+                    }
+
+
+                    /* PRODUCT INFORMATION */
+
+                    const category = createElement(
+                        "p",
+                        "shop-category",
+                        fragrance.category
+                    );
+
+                    const name = createElement(
+                        "h3",
+                        "shop-product-name",
+                        fragrance.name
+                    );
+
+                    const productSize = createElement(
+                        "p",
+                        "product-size",
+                        size
+                    );
+
+                    const productPrice = createElement(
+                        "p",
+                        "product-price",
+                        formatPrice(price)
+                    );
+
+                    const description = createElement(
+                        "p",
+                        "shop-product-description",
+                        fragrance.description
+                    );
+
+
+                    /* PRODUCT ACTIONS */
+
+                    const actions = createElement(
+                        "div",
+                        "product-actions"
+                    );
+
+                    const cartButton = createElement(
+                        "button",
+                        "shop-button add-cart-button",
+                        "ADD TO CART"
+                    );
+
+                    cartButton.type = "button";
+
+                    const buyButton = createElement(
+                        "a",
+                        "shop-button buy-now-button",
+                        "BUY NOW"
+                    );
+
+                    const wishlistButton = createElement(
+                        "button",
+                        "shop-button wishlist-button",
+                        "♡"
+                    );
+
+                    wishlistButton.type = "button";
+
+                    wishlistButton.setAttribute(
+                        "aria-label",
+                        "Add to wishlist"
+                    );
+
+                    wishlistButton.setAttribute(
+                        "aria-pressed",
+                        "false"
+                    );
+
+                    wishlistButton.title = "Add to wishlist";
+
+                    actions.appendChild(cartButton);
+                    actions.appendChild(buyButton);
+                    actions.appendChild(wishlistButton);
+
+
+                    /* FEEDBACK */
+
+                    const cartFeedback = createElement(
+                        "p",
+                        "cart-feedback"
+                    );
+
+                    cartFeedback.setAttribute(
+                        "aria-live",
+                        "polite"
+                    );
+
+                    const wishlistFeedback = createElement(
+                        "p",
+                        "wishlist-feedback"
+                    );
+
+                    wishlistFeedback.setAttribute(
+                        "aria-live",
+                        "polite"
+                    );
+
+
+                    /* APPEND PRODUCT CONTENT */
+
+                    card.appendChild(category);
+                    card.appendChild(name);
+                    card.appendChild(productSize);
+                    card.appendChild(productPrice);
+                    card.appendChild(description);
+                    card.appendChild(actions);
+                    card.appendChild(cartFeedback);
+                    card.appendChild(wishlistFeedback);
+
+                    shopGrid.appendChild(card);
+
+                });
+
+            });
+
+        }
+
+
         /* ADD TO CART */
-        document.querySelectorAll(".shop-card").forEach(
-            (card) => {
+
+        function setupCartButtons() {
+
+            document.querySelectorAll(".shop-card").forEach(card => {
 
                 const button = card.querySelector(
                     ".add-cart-button"
@@ -1360,10 +1637,8 @@
 
                     const cart = getCart();
 
-                    const existingItem = cart.find((item) => {
-
+                    const existingItem = cart.find(item => {
                         return item.id === product.id;
-
                     });
 
                     if (existingItem) {
@@ -1382,18 +1657,19 @@
 
                     }
 
-                    const saved = saveCart(cart);
-
-                    if (saved) {
+                    if (saveCart(cart)) {
 
                         feedback.textContent =
                             "Added to your cart successfully!";
 
                         button.textContent = "ADDED ✓";
 
+                        button.disabled = true;
+
                         setTimeout(() => {
 
                             button.textContent = "ADD TO CART";
+                            button.disabled = false;
                             feedback.textContent = "";
 
                         }, 1800);
@@ -1402,12 +1678,16 @@
 
                 });
 
-            }
-        );
+            });
+
+        }
+
 
         /* ADD OR REMOVE FROM WISHLIST */
-        document.querySelectorAll(".shop-card").forEach(
-            (card) => {
+
+        function setupWishlistButtons() {
+
+            document.querySelectorAll(".shop-card").forEach(card => {
 
                 const button = card.querySelector(
                     ".wishlist-button"
@@ -1429,17 +1709,29 @@
 
                     let wishlist = getWishlist();
 
-                    const alreadySaved = wishlist.some((item) => {
+                    const alreadySaved = wishlist.some(item => {
 
-                        return item.id === product.id;
+                        return (
+                            item.id === product.id ||
+                            (
+                                item.name === product.name &&
+                                item.size === product.size
+                            )
+                        );
 
                     });
 
                     if (alreadySaved) {
 
-                        wishlist = wishlist.filter((item) => {
+                        wishlist = wishlist.filter(item => {
 
-                            return item.id !== product.id;
+                            return !(
+                                item.id === product.id ||
+                                (
+                                    item.name === product.name &&
+                                    item.size === product.size
+                                )
+                            );
 
                         });
 
@@ -1449,9 +1741,7 @@
 
                     }
 
-                    const saved = saveWishlist(wishlist);
-
-                    if (saved) {
+                    if (saveWishlist(wishlist)) {
 
                         feedback.textContent = alreadySaved
                             ? "Removed from your wishlist."
@@ -1460,21 +1750,23 @@
                         updateWishlistButtons();
 
                         setTimeout(() => {
-
                             feedback.textContent = "";
-
                         }, 1800);
 
                     }
 
                 });
 
-            }
-        );
+            });
+
+        }
+
 
         /* BUY NOW - WHATSAPP */
-        document.querySelectorAll(".shop-card").forEach(
-            (card) => {
+
+        function setupBuyButtons() {
+
+            document.querySelectorAll(".shop-card").forEach(card => {
 
                 const buyButton = card.querySelector(
                     ".buy-now-button"
@@ -1484,27 +1776,110 @@
                 const productSize = card.dataset.size;
                 const productPrice = Number(card.dataset.price);
 
-                const priceText = formatPrice(productPrice);
-
                 const message =
-                    `Hello LUMERAX! I would like to order ${productName} (${productSize}). The listed price is ${priceText}. Please confirm availability and delivery details.`;
+                    `Hello LUMERAX! I would like to order ${productName} (${productSize}). The listed price is ${formatPrice(productPrice)}. Please confirm availability and delivery details.`;
 
                 buyButton.href =
                     "https://wa.me/923334554075?text="
                     + encodeURIComponent(message);
 
+            });
+
+        }
+
+
+        /* SCROLL REVEAL ANIMATION */
+
+        function setupScrollReveal() {
+
+            const revealElements = document.querySelectorAll(
+                ".reveal"
+            );
+
+            const reducedMotion = window.matchMedia(
+                "(prefers-reduced-motion: reduce)"
+            ).matches;
+
+            if (reducedMotion) {
+                return;
             }
-        );
 
-        /* INITIAL COUNTERS, PRICES AND HEARTS */
-        refreshCartPrices();
-        refreshWishlistPrices();
+            if ("IntersectionObserver" in window) {
 
-        updateCartCount();
-        updateWishlistCount();
-        updateWishlistButtons();
+                document.documentElement.classList.add(
+                    "reveal-enabled"
+                );
+
+                const observer = new IntersectionObserver(
+                    entries => {
+
+                        entries.forEach(entry => {
+
+                            if (entry.isIntersecting) {
+
+                                entry.target.classList.add("show");
+
+                                observer.unobserve(entry.target);
+
+                            }
+
+                        });
+
+                    },
+                    {
+                        threshold: 0.12,
+                        rootMargin: "0px 0px -35px 0px"
+                    }
+                );
+
+                revealElements.forEach((element, index) => {
+
+                    if (element.classList.contains("shop-card")) {
+
+                        const delay = (index % 3) * 100;
+
+                        element.style.setProperty(
+                            "--reveal-delay",
+                            delay + "ms"
+                        );
+
+                    }
+
+                    observer.observe(element);
+
+                });
+
+            }
+
+        }
+
+
+        /* INITIALISE SHOP */
+
+        function initialiseShop() {
+
+            createProductCards();
+
+            setupCartButtons();
+            setupWishlistButtons();
+            setupBuyButtons();
+
+            refreshCartPrices();
+            refreshWishlistPrices();
+
+            updateCartCount();
+            updateWishlistCount();
+            updateWishlistButtons();
+
+            setupScrollReveal();
+
+        }
+
+        initialiseShop();
+
 
         /* REFRESH WHEN PAGE IS RESTORED */
+
         window.addEventListener("pageshow", () => {
 
             refreshCartPrices();
@@ -1516,8 +1891,10 @@
 
         });
 
-        /* SYNC BETWEEN TABS */
-        window.addEventListener("storage", (event) => {
+
+        /* SYNCHRONISE BETWEEN BROWSER TABS */
+
+        window.addEventListener("storage", event => {
 
             if (
                 event.key === CART_STORAGE_KEY ||
@@ -1541,51 +1918,6 @@
             }
 
         });
-
-        /* SCROLL REVEAL ANIMATION */
-        const revealElements = document.querySelectorAll(
-            ".shop-card"
-        );
-
-        if (
-            "IntersectionObserver" in window &&
-            !window.matchMedia(
-                "(prefers-reduced-motion: reduce)"
-            ).matches
-        ) {
-
-            document.documentElement.classList.add(
-                "reveal-enabled"
-            );
-
-            const observer = new IntersectionObserver(
-                (entries) => {
-
-                    entries.forEach((entry) => {
-
-                        if (entry.isIntersecting) {
-
-                            entry.target.classList.add("show");
-
-                            observer.unobserve(entry.target);
-
-                        }
-
-                    });
-
-                },
-                {
-                    threshold: 0.12
-                }
-            );
-
-            revealElements.forEach((element) => {
-
-                observer.observe(element);
-
-            });
-
-        }
 
     </script>
 

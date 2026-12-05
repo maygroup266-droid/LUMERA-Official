@@ -1,25 +1,21 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!-- PAGE INFORMATION -->
     <title>Shopping Cart | LUMERAX Fragrances</title>
-
     <meta name="description" content="Review your selected LUMERAX Fragrances, check your order details and prepare your fragrance order for confirmation.">
-
-    <!-- CART PAGES SHOULD NOT APPEAR IN SEARCH RESULTS -->
     <meta name="robots" content="noindex, follow">
 
     <meta name="application-name" content="LUMERAX Fragrances">
     <meta name="theme-color" content="#F8F6F1">
 
     <!-- FAVICON -->
-    <link rel="icon" type="image/png"
-        href="https://maygroup266-droid.github.io/LUMERA-Official/logo.png">
+    <link rel="icon" type="image/png" href="https://maygroup266-droid.github.io/LUMERA-Official/logo.png">
+    <link rel="apple-touch-icon" href="https://maygroup266-droid.github.io/LUMERA-Official/logo.png">
 
     <style>
         * {
@@ -38,7 +34,7 @@
             min-width: 320px;
             overflow-x: hidden;
             font-family: Arial, sans-serif;
-            background-color: #F8F6F1;
+            background: #F8F6F1;
             color: #292929;
         }
 
@@ -46,7 +42,12 @@
             font: inherit;
         }
 
-        /* NAVBAR */
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* NAVIGATION */
 
         .navbar {
             display: flex;
@@ -54,8 +55,8 @@
             align-items: center;
             gap: 20px;
             padding: 12px 50px;
-            background-color: #ffffff;
-            border-bottom: 1px solid #eeeeee;
+            background: #fff;
+            border-bottom: 1px solid #eee;
         }
 
         .logo img {
@@ -65,6 +66,7 @@
             border-radius: 50%;
             border: 1px solid #a88955;
             padding: 5px;
+            display: block;
         }
 
         .nav-links {
@@ -74,17 +76,21 @@
             list-style: none;
         }
 
-        .nav-links a {
-            text-decoration: none;
-            color: #222222;
+        .nav-links a,
+        .nav-actions a {
+            color: #222;
             font-size: 13px;
-            letter-spacing: 0.5px;
+            transition: color .3s ease;
+        }
+
+        .nav-links a {
             font-weight: bold;
-            transition: color 0.3s ease;
+            letter-spacing: .5px;
         }
 
         .nav-links a:hover,
-        .nav-actions a:hover {
+        .nav-actions a:hover,
+        .nav-actions a.active {
             color: #a88955;
         }
 
@@ -94,14 +100,7 @@
             gap: 18px;
         }
 
-        .nav-actions a {
-            text-decoration: none;
-            color: #222222;
-            font-size: 13px;
-        }
-
         .nav-actions a.active {
-            color: #a88955;
             font-weight: bold;
         }
 
@@ -116,14 +115,14 @@
             margin-left: 3px;
             border-radius: 50%;
             background: #a88955;
-            color: white;
+            color: #fff;
             font-size: 10px;
         }
 
         /* HERO */
 
         .cart-hero {
-            background-color: #EAE3D7;
+            background: #EAE3D7;
             text-align: center;
             padding: 75px 25px;
         }
@@ -164,13 +163,18 @@
             align-items: start;
         }
 
-        .cart-items {
+        .cart-items,
+        .cart-summary {
             min-width: 0;
-            background-color: #ffffff;
+        }
+
+        .cart-items {
+            background: #fff;
             padding: 35px;
         }
 
-        .section-heading {
+        .section-heading,
+        .summary-heading {
             font-family: Georgia, serif;
             font-size: 25px;
             font-weight: normal;
@@ -178,7 +182,7 @@
             margin-bottom: 30px;
         }
 
-        /* CART PRODUCT */
+        /* CART PRODUCTS */
 
         .cart-item {
             display: flex;
@@ -204,7 +208,6 @@
             width: 100%;
             height: 100%;
             object-fit: contain;
-            display: block;
         }
 
         .product-image span {
@@ -237,7 +240,7 @@
         }
 
         .product-size {
-            color: #777777;
+            color: #777;
             font-size: 12px;
             margin-bottom: 12px;
         }
@@ -257,7 +260,7 @@
         .quantity-control button {
             width: 27px;
             height: 27px;
-            background-color: #f5f1e9;
+            background: #f5f1e9;
             border: 1px solid #d8c8ad;
             cursor: pointer;
             font-size: 15px;
@@ -265,7 +268,13 @@
         }
 
         .quantity-control button:hover {
-            background-color: #eae3d7;
+            background: #eae3d7;
+        }
+
+        .quantity-control button:focus-visible,
+        .remove-button:focus-visible {
+            outline: 2px solid #a88955;
+            outline-offset: 3px;
         }
 
         .quantity-control span {
@@ -279,7 +288,6 @@
             margin-top: 12px;
             color: #9b7770;
             font-size: 11px;
-            text-decoration: none;
             cursor: pointer;
             border: none;
             background: none;
@@ -292,16 +300,8 @@
         /* ORDER SUMMARY */
 
         .cart-summary {
-            min-width: 0;
-            background-color: #EAE3D7;
+            background: #EAE3D7;
             padding: 35px;
-        }
-
-        .summary-heading {
-            font-family: Georgia, serif;
-            font-size: 25px;
-            font-weight: normal;
-            margin-bottom: 30px;
         }
 
         .summary-row {
@@ -354,7 +354,7 @@
         .form-group label {
             display: block;
             font-size: 11px;
-            letter-spacing: 0.5px;
+            letter-spacing: .5px;
             color: #665F55;
             margin-bottom: 8px;
         }
@@ -364,12 +364,12 @@
             width: 100%;
             padding: 13px;
             border: 1px solid #cfc2ae;
-            background-color: #F8F6F1;
+            background: #F8F6F1;
             font-family: Arial, sans-serif;
             font-size: 13px;
             color: #292929;
             outline: none;
-            transition: border-color 0.3s ease;
+            transition: border-color .3s ease;
         }
 
         .form-group input:focus,
@@ -386,29 +386,28 @@
             display: block;
             width: 100%;
             padding: 16px;
-            background-color: #a88955;
-            color: #ffffff;
+            background: #a88955;
+            color: #fff;
             text-align: center;
-            text-decoration: none;
             font-size: 11px;
             letter-spacing: 2px;
             border: 1px solid #a88955;
             cursor: pointer;
-            transition: all 0.3s ease;
+            transition: background .3s ease;
         }
 
         .checkout-button:hover {
-            background-color: #70552f;
+            background: #70552f;
         }
 
         .checkout-button:disabled {
-            background-color: #b8aa95;
+            background: #b8aa95;
             border-color: #b8aa95;
             cursor: not-allowed;
         }
 
         .summary-note {
-            color: #777777;
+            color: #777;
             font-size: 11px;
             line-height: 1.7;
             margin-top: 20px;
@@ -420,7 +419,7 @@
         .empty-cart {
             text-align: center;
             padding: 70px 20px;
-            background-color: #ffffff;
+            background: #fff;
         }
 
         .empty-cart h2 {
@@ -431,14 +430,13 @@
         }
 
         .empty-cart p {
-            color: #777777;
+            color: #777;
             font-size: 13px;
             margin-bottom: 25px;
         }
 
         .continue-shopping {
             display: inline-block;
-            text-decoration: none;
             color: #a88955;
             font-size: 11px;
             letter-spacing: 1.5px;
@@ -449,8 +447,8 @@
         /* FOOTER */
 
         .footer {
-            background-color: #242321;
-            color: #ffffff;
+            background: #242321;
+            color: #fff;
             padding: 65px 50px 25px;
         }
 
@@ -504,7 +502,6 @@
         }
 
         .footer-links a {
-            text-decoration: none;
             color: #c7c4be;
             font-size: 13px;
         }
@@ -523,7 +520,6 @@
         .footer-contact-link {
             display: inline-block;
             color: #c5a46c;
-            text-decoration: none;
             font-size: 12px;
             letter-spacing: 1.5px;
             border-bottom: 1px solid #a88955;
@@ -712,8 +708,8 @@
             *::before,
             *::after {
                 scroll-behavior: auto !important;
-                transition-duration: 0.01ms !important;
-                animation-duration: 0.01ms !important;
+                transition-duration: .01ms !important;
+                animation-duration: .01ms !important;
             }
         }
     </style>
@@ -721,10 +717,10 @@
 
 <body>
 
-    <!-- NAVBAR -->
+    <!-- NAVIGATION -->
 
     <header>
-        <nav class="navbar">
+        <nav class="navbar" aria-label="Main navigation">
 
             <a href="home.html" class="logo" aria-label="LUMERAX Fragrances Home">
                 <img src="logo.png" alt="LUMERAX Fragrances Logo">
@@ -810,8 +806,7 @@
                             placeholder="Enter your full name"
                             required
                             maxlength="80"
-                            autocomplete="name"
-                        >
+                            autocomplete="name">
                     </div>
 
                     <div class="form-group">
@@ -823,8 +818,7 @@
                             placeholder="e.g. 03XXXXXXXXX"
                             required
                             maxlength="20"
-                            autocomplete="tel"
-                        >
+                            autocomplete="tel">
                     </div>
 
                     <div class="form-group">
@@ -836,8 +830,7 @@
                             placeholder="Enter your city"
                             required
                             maxlength="60"
-                            autocomplete="address-level2"
-                        >
+                            autocomplete="address-level2">
                     </div>
 
                     <div class="form-group">
@@ -848,15 +841,13 @@
                             placeholder="Enter your complete delivery address"
                             required
                             maxlength="300"
-                            autocomplete="street-address"
-                        ></textarea>
+                            autocomplete="street-address"></textarea>
                     </div>
 
                     <button
                         class="checkout-button"
                         id="checkout-button"
-                        type="submit"
-                    >
+                        type="submit">
                         PROCEED TO CHECKOUT
                     </button>
 
@@ -889,7 +880,9 @@
         <div class="footer-container">
 
             <div class="footer-brand">
-                <img src="logo.png" alt="LUMERAX Fragrances Logo">
+                <a href="home.html" aria-label="LUMERAX Fragrances Home">
+                    <img src="logo.png" alt="LUMERAX Fragrances Logo">
+                </a>
 
                 <p class="footer-tagline">
                     LUMERAX — ILLUMINATE YOUR IDENTITY.
@@ -936,122 +929,22 @@
 
     </footer>
 
+    <!-- JAVASCRIPT -->
 
     <script>
 
-        // ==============================
-        // STORAGE KEYS
-        // ==============================
+        // ==================================
+        // CONFIGURATION
+        // ==================================
 
         const CART_STORAGE_KEY = "lumeraCart";
         const WISHLIST_STORAGE_KEY = "lumeraWishlist";
         const WHATSAPP_NUMBER = "923334554075";
 
 
-        // ==============================
-        // PRODUCT IMAGE MAPPING
-        // ==============================
-
-        const fragranceImages = {
-
-            "DUSK": "DUSK.png",
-            "AMBER CLOUD": "AMBER CLOUD.png",
-            "UNTAMED": "UNTAMED.png",
-            "ELARA": "ELARA.png",
-            "BLUE ECLIPSE": "BLUE ECLIPSE.png",
-            "UNVEILED": "UNVEILED.png"
-
-        };
-
-
-        const categoryImages = {
-
-            "15 ML": {
-                "WOMEN": "PINK.png",
-                "MEN": "BLUE.png",
-                "UNISEX": "BROWN.png"
-            },
-
-            "10 ML": {
-                "WOMEN": "pink-10.png",
-                "MEN": "blue-10.png",
-                "UNISEX": "brown-10.png"
-            }
-
-        };
-
-
-        // GET THE CORRECT IMAGE FOR EACH PRODUCT
-
-        function getProductImage(item) {
-
-            const name = normalizeProductName(item.name);
-
-            const size = String(item.size || "")
-                .trim()
-                .toUpperCase()
-                .replace(/\s+/g, " ");
-
-            const category = String(item.category || "")
-                .trim()
-                .toUpperCase();
-
-            // 50 ML AND 30 ML
-
-            if (
-                size.includes("50") ||
-                size.includes("30")
-            ) {
-
-                return fragranceImages[name] || "";
-
-            }
-
-
-            // DETERMINE CATEGORY
-
-            let gender = "";
-
-            if (category.includes("WOMEN")) {
-
-                gender = "WOMEN";
-
-            } else if (category.includes("MEN")) {
-
-                gender = "MEN";
-
-            } else if (category.includes("UNISEX")) {
-
-                gender = "UNISEX";
-
-            }
-
-
-            // 15 ML
-
-            if (size.includes("15")) {
-
-                return categoryImages["15 ML"][gender] || "";
-
-            }
-
-
-            // 10 ML
-
-            if (size.includes("10")) {
-
-                return categoryImages["10 ML"][gender] || "";
-
-            }
-
-            return "";
-
-        }
-
-
-        // ==============================
-        // PRODUCT INFORMATION AND PRICES
-        // ==============================
+        // ==================================
+        // OFFICIAL PRODUCT INFORMATION
+        // ==================================
 
         const PRODUCTS = {
 
@@ -1124,7 +1017,37 @@
         };
 
 
-        // OLD NAMES FOR PREVIOUSLY SAVED ITEMS
+        // ==================================
+        // PRODUCT IMAGE INFORMATION
+        // ==================================
+
+        const FRAGRANCE_IMAGES = {
+            "DUSK": "DUSK.png",
+            "AMBER CLOUD": "AMBER CLOUD.png",
+            "UNTAMED": "UNTAMED.png",
+            "ELARA": "ELARA.png",
+            "BLUE ECLIPSE": "BLUE ECLIPSE.png",
+            "UNVEILED": "UNVEILED.png"
+        };
+
+        const CATEGORY_IMAGES = {
+
+            "15 ML": {
+                "WOMEN": "PINK.png",
+                "MEN": "BLUE.png",
+                "UNISEX": "BROWN.png"
+            },
+
+            "10 ML": {
+                "WOMEN": "pink-10.png",
+                "MEN": "blue-10.png",
+                "UNISEX": "brown-10.png"
+            }
+
+        };
+
+
+        // Support old names in previously saved carts.
 
         const OLD_NAMES = {
             "AMBER WOOD": "AMBER CLOUD",
@@ -1132,9 +1055,9 @@
         };
 
 
-        // ==============================
+        // ==================================
         // PAGE ELEMENTS
-        // ==============================
+        // ==================================
 
         const cartItemsList = document.getElementById("cart-items-list");
         const cartContainer = document.getElementById("cart-container");
@@ -1148,20 +1071,74 @@
         const checkoutButton = document.getElementById("checkout-button");
 
 
-        // ==============================
-        // FORMAT PRICE
-        // ==============================
+        // ==================================
+        // SAFE STORAGE HELPERS
+        // ==================================
 
-        function formatPrice(price) {
+        function readStorage(key, fallback = []) {
 
-            return "Rs. " + Number(price).toLocaleString("en-PK");
+            try {
+                const savedData = localStorage.getItem(key);
+
+                if (!savedData) return fallback;
+
+                const parsedData = JSON.parse(savedData);
+
+                return parsedData;
+
+            } catch (error) {
+                console.error("Storage reading error:", error);
+                return fallback;
+            }
 
         }
 
 
-        // ==============================
-        // NORMALIZE PRODUCT NAME
-        // ==============================
+        function getCart() {
+
+            const cart = readStorage(CART_STORAGE_KEY);
+
+            return Array.isArray(cart) ? cart : [];
+
+        }
+
+
+        function getWishlist() {
+
+            const wishlist = readStorage(WISHLIST_STORAGE_KEY);
+
+            return Array.isArray(wishlist) ? wishlist : [];
+
+        }
+
+
+        function saveCart(cart) {
+
+            try {
+
+                localStorage.setItem(
+                    CART_STORAGE_KEY,
+                    JSON.stringify(cart)
+                );
+
+                return true;
+
+            } catch (error) {
+
+                console.error("Could not save cart:", error);
+
+                alert("Your cart could not be updated. Please try again.");
+
+                return false;
+
+            }
+
+        }
+
+
+        // ==================================
+        // PRODUCT NORMALIZATION
+        // ==================================
 
         function normalizeProductName(name) {
 
@@ -1174,10 +1151,6 @@
         }
 
 
-        // ==============================
-        // NORMALIZE SIZE
-        // ==============================
-
         function normalizeSize(size) {
 
             const match = String(size || "").match(/\d+/);
@@ -1187,24 +1160,27 @@
         }
 
 
-        // ==============================
-        // GET OFFICIAL PRICE
-        // ==============================
+        function formatPrice(price) {
+
+            return "Rs. " + Number(price).toLocaleString("en-PK");
+
+        }
+
+
+        // ==================================
+        // PRODUCT PRICE LOOKUP
+        // ==================================
 
         function getCorrectPrice(name, size) {
 
             const productName = normalizeProductName(name);
             const product = PRODUCTS[productName];
 
-            if (!product) {
-                return null;
-            }
+            if (!product) return null;
 
             const normalizedSize = normalizeSize(size);
 
-            if (!normalizedSize) {
-                return null;
-            }
+            if (!normalizedSize) return null;
 
             const price = product.prices[normalizedSize];
 
@@ -1212,10 +1188,6 @@
 
         }
 
-
-        // ==============================
-        // GET ITEM PRICE
-        // ==============================
 
         function getItemPrice(item) {
 
@@ -1244,52 +1216,61 @@
         }
 
 
-        // ==============================
-        // GET CART
-        // ==============================
+        // ==================================
+        // PRODUCT IMAGE LOOKUP
+        // ==================================
 
-        function getCart() {
+        function getProductImage(item) {
 
-            try {
+            const name = normalizeProductName(item.name);
 
-                const savedCart = JSON.parse(
-                    localStorage.getItem(CART_STORAGE_KEY)
-                );
+            const size = String(item.size || "")
+                .trim()
+                .toUpperCase()
+                .replace(/\s+/g, " ");
 
-                return Array.isArray(savedCart) ? savedCart : [];
+            const category = String(item.category || "")
+                .trim()
+                .toUpperCase();
 
-            } catch (error) {
-
-                return [];
-
+            if (size.includes("50") || size.includes("30")) {
+                return FRAGRANCE_IMAGES[name] || "";
             }
 
+            let gender = "";
+
+            if (category.includes("WOMEN")) {
+                gender = "WOMEN";
+            } else if (category.includes("MEN")) {
+                gender = "MEN";
+            } else if (category.includes("UNISEX")) {
+                gender = "UNISEX";
+            }
+
+            if (size.includes("15")) {
+                return CATEGORY_IMAGES["15 ML"][gender] || "";
+            }
+
+            if (size.includes("10")) {
+                return CATEGORY_IMAGES["10 ML"][gender] || "";
+            }
+
+            return "";
+
         }
 
 
-        // ==============================
-        // SAVE CART
-        // ==============================
-
-        function saveCart(cart) {
-
-            localStorage.setItem(
-                CART_STORAGE_KEY,
-                JSON.stringify(cart)
-            );
-
-        }
-
-
-        // ==============================
-        // NORMALIZE CART PRODUCTS
-        // ==============================
+        // ==================================
+        // NORMALIZE CART DATA
+        // ==================================
 
         function updateCartProducts(cart) {
 
             let changed = false;
 
-            const updatedCart = cart.map((item) => {
+            const updatedCart = cart.map((originalItem) => {
+
+                const item = { ...originalItem };
 
                 const productName = normalizeProductName(item.name);
                 const product = PRODUCTS[productName];
@@ -1321,8 +1302,6 @@
                     changed = true;
                 }
 
-                // UPDATE IMAGE INFORMATION
-
                 const correctImage = getProductImage(item);
 
                 if (item.image !== correctImage) {
@@ -1333,15 +1312,11 @@
                 const quantity = Math.floor(Number(item.quantity));
 
                 if (!Number.isFinite(quantity) || quantity < 1) {
-
                     item.quantity = 1;
                     changed = true;
-
                 } else if (item.quantity !== quantity) {
-
                     item.quantity = quantity;
                     changed = true;
-
                 }
 
                 return item;
@@ -1357,35 +1332,17 @@
         }
 
 
-        // ==============================
-        // UPDATE NAVBAR COUNTS
-        // ==============================
+        // ==================================
+        // NAVIGATION COUNTERS
+        // ==================================
 
         function updateNavbarCounts(cart) {
 
             const totalCartItems = cart.reduce((sum, item) => {
-
                 return sum + (Number(item.quantity) || 0);
-
             }, 0);
 
-            let wishlist = [];
-
-            try {
-
-                const savedWishlist = JSON.parse(
-                    localStorage.getItem(WISHLIST_STORAGE_KEY)
-                );
-
-                wishlist = Array.isArray(savedWishlist)
-                    ? savedWishlist
-                    : [];
-
-            } catch (error) {
-
-                wishlist = [];
-
-            }
+            const wishlist = getWishlist();
 
             document.querySelectorAll(".cart-count").forEach((counter) => {
                 counter.textContent = totalCartItems;
@@ -1398,9 +1355,92 @@
         }
 
 
-        // ==============================
-        // DISPLAY CART ITEMS
-        // ==============================
+        // ==================================
+        // CART PRICE CALCULATIONS
+        // ==================================
+
+        function getConfirmedItems(cart) {
+
+            return cart.filter(item => getItemPrice(item) !== null);
+
+        }
+
+
+        function getPendingItems(cart) {
+
+            return cart.filter(item => getItemPrice(item) === null);
+
+        }
+
+
+        function calculateSubtotal(cart) {
+
+            return getConfirmedItems(cart).reduce((sum, item) => {
+
+                const price = getItemPrice(item);
+                const quantity = Number(item.quantity);
+
+                if (
+                    price === null ||
+                    !Number.isFinite(quantity) ||
+                    quantity < 1
+                ) {
+                    return sum;
+                }
+
+                return sum + (price * quantity);
+
+            }, 0);
+
+        }
+
+
+        function updateSummary(cart) {
+
+            const confirmedItems = getConfirmedItems(cart);
+            const pendingItems = getPendingItems(cart);
+
+            if (confirmedItems.length > 0) {
+
+                subtotalElement.textContent = formatPrice(
+                    calculateSubtotal(cart)
+                );
+
+            } else {
+
+                subtotalElement.textContent = "To be confirmed";
+
+            }
+
+            if (pendingItems.length > 0) {
+
+                const pendingCount = pendingItems.reduce((sum, item) => {
+                    return sum + (Number(item.quantity) || 0);
+                }, 0);
+
+                pendingPricingElement.textContent =
+                    pendingCount +
+                    (pendingCount === 1 ? " item" : " items");
+
+            } else {
+
+                pendingPricingElement.textContent = "None";
+
+            }
+
+            // Delivery remains separate.
+            // Final total is confirmed after delivery charges are known.
+
+            totalElement.textContent = "To be confirmed";
+
+            checkoutButton.disabled = cart.length === 0;
+
+        }
+
+
+        // ==================================
+        // DISPLAY CART
+        // ==================================
 
         function renderCart() {
 
@@ -1429,20 +1469,18 @@
                 const itemElement = document.createElement("div");
                 itemElement.className = "cart-item";
 
-
                 // PRODUCT IMAGE
 
                 const image = document.createElement("div");
                 image.className = "product-image";
 
-                const imageFile = item.image || getProductImage(item);
+                const imageFile = getProductImage(item);
 
                 if (imageFile) {
 
                     const bottleImage = document.createElement("img");
 
                     bottleImage.src = imageFile;
-
                     bottleImage.alt =
                         "LUMERAX " + item.name + " " + item.size;
 
@@ -1451,7 +1489,6 @@
                         this.style.display = "none";
 
                         const fallback = document.createElement("span");
-
                         fallback.textContent = item.name;
 
                         image.appendChild(fallback);
@@ -1463,7 +1500,6 @@
                 } else {
 
                     const fallback = document.createElement("span");
-
                     fallback.textContent = item.name;
 
                     image.appendChild(fallback);
@@ -1476,10 +1512,10 @@
                 const details = document.createElement("div");
                 details.className = "product-details";
 
+                const product = PRODUCTS[normalizeProductName(item.name)];
+
                 const category = document.createElement("p");
                 category.className = "product-category";
-
-                const product = PRODUCTS[normalizeProductName(item.name)];
 
                 category.textContent = product
                     ? product.category + " · " + product.description
@@ -1498,11 +1534,9 @@
 
                 const itemPrice = getItemPrice(item);
 
-                if (itemPrice !== null) {
-                    price.textContent = formatPrice(itemPrice);
-                } else {
-                    price.textContent = "Price to be confirmed";
-                }
+                price.textContent = itemPrice !== null
+                    ? formatPrice(itemPrice)
+                    : "Price to be confirmed";
 
 
                 // QUANTITY CONTROLS
@@ -1513,10 +1547,7 @@
                 const decreaseButton = document.createElement("button");
                 decreaseButton.type = "button";
                 decreaseButton.textContent = "−";
-                decreaseButton.setAttribute(
-                    "aria-label",
-                    "Decrease quantity"
-                );
+                decreaseButton.setAttribute("aria-label", "Decrease quantity");
 
                 decreaseButton.addEventListener("click", () => {
                     changeQuantity(item.id, -1);
@@ -1528,10 +1559,7 @@
                 const increaseButton = document.createElement("button");
                 increaseButton.type = "button";
                 increaseButton.textContent = "+";
-                increaseButton.setAttribute(
-                    "aria-label",
-                    "Increase quantity"
-                );
+                increaseButton.setAttribute("aria-label", "Increase quantity");
 
                 increaseButton.addEventListener("click", () => {
                     changeQuantity(item.id, 1);
@@ -1575,9 +1603,9 @@
         }
 
 
-        // ==============================
-        // CHANGE PRODUCT QUANTITY
-        // ==============================
+        // ==================================
+        // CHANGE QUANTITY
+        // ==================================
 
         function changeQuantity(productId, amount) {
 
@@ -1596,16 +1624,16 @@
                 return Number(product.quantity) > 0;
             });
 
-            saveCart(updatedCart);
-
-            renderCart();
+            if (saveCart(updatedCart)) {
+                renderCart();
+            }
 
         }
 
 
-        // ==============================
-        // REMOVE PRODUCT
-        // ==============================
+        // ==================================
+        // REMOVE ITEM
+        // ==================================
 
         function removeItem(productId) {
 
@@ -1613,116 +1641,16 @@
                 return item.id !== productId;
             });
 
-            saveCart(updatedCart);
-
-            renderCart();
-
-        }
-
-
-        // ==============================
-        // GET CONFIRMED ITEMS
-        // ==============================
-
-        function getConfirmedItems(cart) {
-
-            return cart.filter(item => {
-                return getItemPrice(item) !== null;
-            });
-
-        }
-
-
-        // ==============================
-        // GET PENDING ITEMS
-        // ==============================
-
-        function getPendingItems(cart) {
-
-            return cart.filter(item => {
-                return getItemPrice(item) === null;
-            });
-
-        }
-
-
-        // ==============================
-        // CALCULATE SUBTOTAL
-        // ==============================
-
-        function calculateSubtotal(cart) {
-
-            return getConfirmedItems(cart).reduce((sum, item) => {
-
-                const price = getItemPrice(item);
-                const quantity = Number(item.quantity);
-
-                if (
-                    price === null ||
-                    !Number.isFinite(quantity) ||
-                    quantity < 1
-                ) {
-                    return sum;
-                }
-
-                return sum + (price * quantity);
-
-            }, 0);
-
-        }
-
-
-        // ==============================
-        // UPDATE SUMMARY
-        // ==============================
-
-        function updateSummary(cart) {
-
-            const confirmedItems = getConfirmedItems(cart);
-            const pendingItems = getPendingItems(cart);
-
-            if (confirmedItems.length > 0) {
-
-                const subtotal = calculateSubtotal(cart);
-
-                subtotalElement.textContent = formatPrice(subtotal);
-
-            } else {
-
-                subtotalElement.textContent = "To be confirmed";
-
+            if (saveCart(updatedCart)) {
+                renderCart();
             }
 
-            if (pendingItems.length > 0) {
-
-                const pendingCount = pendingItems.reduce((sum, item) => {
-                    return sum + (Number(item.quantity) || 0);
-                }, 0);
-
-                pendingPricingElement.textContent =
-                    pendingCount + (pendingCount === 1
-                        ? " item"
-                        : " items");
-
-            } else {
-
-                pendingPricingElement.textContent = "None";
-
-            }
-
-            // Delivery is separate and is not included in the subtotal.
-            // Final total is confirmed after delivery charges are known.
-
-            totalElement.textContent = "To be confirmed";
-
-            checkoutButton.disabled = cart.length === 0;
-
         }
 
 
-        // ==============================
-        // CHECKOUT AND WHATSAPP ORDER
-        // ==============================
+        // ==================================
+        // CHECKOUT
+        // ==================================
 
         function checkout(event) {
 
@@ -1770,7 +1698,7 @@
             }
 
 
-            // CREATE WHATSAPP MESSAGE
+            // PREPARE ORDER MESSAGE
 
             let message = "HELLO LUMERAX!\n";
             message += "I would like to place an order.\n\n";
@@ -1800,9 +1728,8 @@
 
                     message += "\nUnit Price: " + formatPrice(itemPrice);
 
-                    message += "\nItem Total: " + formatPrice(
-                        itemPrice * quantity
-                    );
+                    message += "\nItem Total: " +
+                        formatPrice(itemPrice * quantity);
 
                 } else {
 
@@ -1814,39 +1741,22 @@
 
             });
 
-            const confirmedItems = getConfirmedItems(cart);
             const pendingItems = getPendingItems(cart);
 
-            if (confirmedItems.length > 0) {
+            message +=
+                "Subtotal (confirmed items): " +
+                (getConfirmedItems(cart).length > 0
+                    ? formatPrice(calculateSubtotal(cart))
+                    : "To be confirmed") +
+                "\n";
 
-                message +=
-                    "Subtotal (confirmed items): " +
-                    formatPrice(calculateSubtotal(cart)) +
-                    "\n";
+            const pendingCount = pendingItems.reduce((sum, item) => {
+                return sum + (Number(item.quantity) || 0);
+            }, 0);
 
-            } else {
-
-                message +=
-                    "Subtotal (confirmed items): To be confirmed\n";
-
-            }
-
-            if (pendingItems.length > 0) {
-
-                const pendingCount = pendingItems.reduce((sum, item) => {
-                    return sum + (Number(item.quantity) || 0);
-                }, 0);
-
-                message +=
-                    "Items with pending prices: " +
-                    pendingCount +
-                    "\n";
-
-            } else {
-
-                message += "Items with pending prices: None\n";
-
-            }
+            message += "Items with pending prices: " +
+                (pendingCount > 0 ? pendingCount : "None") +
+                "\n";
 
             message += "Delivery Charges: To be confirmed\n";
             message += "Final Total: To be confirmed\n\n";
@@ -1866,35 +1776,23 @@
 
             const whatsappWindow = window.open(
                 whatsappURL,
-                "_blank"
+                "_blank",
+                "noopener,noreferrer"
             );
 
-            if (whatsappWindow) {
-                whatsappWindow.opener = null;
-            } else {
+            if (!whatsappWindow) {
                 window.location.href = whatsappURL;
             }
 
         }
 
 
-        // ==============================
-        // CONNECT CHECKOUT FORM
-        // ==============================
+        // ==================================
+        // EVENT LISTENERS
+        // ==================================
 
         checkoutForm.addEventListener("submit", checkout);
 
-
-        // ==============================
-        // INITIAL CART DISPLAY
-        // ==============================
-
-        renderCart();
-
-
-        // ==============================
-        // REFRESH WHEN STORAGE CHANGES
-        // ==============================
 
         window.addEventListener("storage", (event) => {
 
@@ -1902,25 +1800,23 @@
                 event.key === CART_STORAGE_KEY ||
                 event.key === WISHLIST_STORAGE_KEY
             ) {
-
                 renderCart();
-
             }
 
         });
 
 
-        // ==============================
-        // REFRESH WHEN RETURNING TO PAGE
-        // ==============================
+        window.addEventListener("pageshow", renderCart);
 
-        window.addEventListener("pageshow", () => {
 
-            renderCart();
+        // ==================================
+        // INITIAL PAGE LOAD
+        // ==================================
 
-        });
+        renderCart();
 
     </script>
 
 </body>
 </html>
+```
